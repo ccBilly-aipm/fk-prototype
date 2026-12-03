@@ -1,0 +1,20 @@
+{
+  "viewport": { "preset": "1440x900", "width": 1440, "height": 900 },
+  "header": {
+    "visible": true,
+    "height": 56,
+    "title": "订单原型",
+    "actions": [{ "id": "hd-export", "label": "导出订单", "actionId": "act-export" }],
+    "allowPageOverride": true
+  },
+  "sidebar": {
+    "visible": true,
+    "width": 232,
+    "collapsedWidth": 64,
+    "collapsed": false,
+    "collapsible": true,
+    "items": [{ "id": "nav-orders", "label": "订单列表", "pageId": "orders" }]
+  },
+  "contentSlot": { "mode": "fill", "padding": 24 },
+  "pageOverrides": { "orders": { "headerTitle": "订单列表", "activeNavId": "nav-orders" } }
+}

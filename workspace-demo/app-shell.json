@@ -1,0 +1,72 @@
+{
+  "viewport": {
+    "preset": "1440x900",
+    "width": 1440,
+    "height": 900
+  },
+  "header": {
+    "visible": true,
+    "height": 56,
+    "title": "流动图书馆 · 调度中心",
+    "allowPageOverride": true,
+    "actions": [
+      {
+        "id": "global-dispatch",
+        "label": "返回调度",
+        "actionId": "global-dispatch"
+      }
+    ]
+  },
+  "sidebar": {
+    "visible": true,
+    "width": 208,
+    "collapsedWidth": 64,
+    "collapsed": false,
+    "collapsible": true,
+    "items": [
+      {
+        "id": "nav-dispatch",
+        "label": "调度看板",
+        "pageId": "dispatch",
+        "icon": "calendar"
+      },
+      {
+        "id": "nav-stations",
+        "label": "服务站点",
+        "pageId": "stations",
+        "icon": "map-pin"
+      },
+      {
+        "id": "nav-inventory",
+        "label": "图书与补货",
+        "pageId": "inventory",
+        "icon": "book-open"
+      },
+      {
+        "id": "nav-incidents",
+        "label": "异常工单",
+        "pageId": "incidents",
+        "icon": "circle-alert",
+        "badge": "3"
+      }
+    ]
+  },
+  "contentSlot": {
+    "mode": "fill",
+    "padding": 24
+  },
+  "pageOverrides": {
+    "dispatch": {
+      "activeNavId": "nav-dispatch"
+    },
+    "stations": {
+      "activeNavId": "nav-stations"
+    },
+    "inventory": {
+      "activeNavId": "nav-inventory"
+    },
+    "incidents": {
+      "activeNavId": "nav-incidents"
+    }
+  }
+}

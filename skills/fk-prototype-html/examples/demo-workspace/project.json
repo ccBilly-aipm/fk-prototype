@@ -1,0 +1,20 @@
+{
+  "name": "费用管理 · Skill 示例",
+  "description": "fk-prototype-html 最小完整示例：覆盖 12 类积木与 6 种交互动作。",
+  "pages": [
+    { "id": "overview", "title": "费用总览", "path": "pages/overview.json" },
+    { "id": "approvals", "title": "审批处理", "path": "pages/approvals.json" }
+  ],
+  "menu": [
+    {
+      "id": "group-expense",
+      "label": "费用管理",
+      "items": [
+        { "id": "menu-overview", "label": "费用总览", "pageId": "overview" },
+        { "id": "menu-approvals", "label": "审批处理", "pageId": "approvals" }
+      ]
+    }
+  ],
+  "createdAt": "2026-12-02T09:00:00.000Z",
+  "updatedAt": "2026-12-02T09:00:00.000Z"
+}

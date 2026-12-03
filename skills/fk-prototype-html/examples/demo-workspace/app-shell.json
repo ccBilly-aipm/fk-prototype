@@ -1,0 +1,35 @@
+{
+  "viewport": { "preset": "1440x900", "width": 1440, "height": 900 },
+  "header": {
+    "visible": true,
+    "height": 56,
+    "title": "费用管理原型 · Skill 示例",
+    "actions": [
+      { "id": "hd-export", "label": "导出 Excel", "actionId": "act-export" },
+      { "id": "hd-back", "label": "返回工作台" }
+    ],
+    "allowPageOverride": true
+  },
+  "sidebar": {
+    "visible": true,
+    "width": 232,
+    "collapsedWidth": 64,
+    "collapsed": false,
+    "collapsible": true,
+    "items": [
+      { "id": "nav-overview", "label": "费用总览", "icon": "badge-check", "pageId": "overview", "badge": "3" },
+      {
+        "id": "nav-approvals",
+        "label": "审批中心",
+        "icon": "list-checks",
+        "pageId": "approvals",
+        "children": [{ "id": "nav-approvals-todo", "label": "待我审批", "pageId": "approvals" }]
+      }
+    ]
+  },
+  "contentSlot": { "mode": "fill", "padding": 24 },
+  "pageOverrides": {
+    "overview": { "headerTitle": "费用总览 · 2026 年 11 月", "activeNavId": "nav-overview" },
+    "approvals": { "headerTitle": "审批处理 · 待我审批", "activeNavId": "nav-approvals" }
+  }
+}

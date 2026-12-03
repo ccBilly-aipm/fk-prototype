@@ -1,0 +1,62 @@
+{
+  "name": "流动图书馆 · 调度中心",
+  "description": "一个虚构的社区流动图书馆调度原型。",
+  "pages": [
+    {
+      "id": "dispatch",
+      "title": "调度看板",
+      "path": "pages/dispatch.json"
+    },
+    {
+      "id": "stations",
+      "title": "服务站点",
+      "path": "pages/stations.json"
+    },
+    {
+      "id": "inventory",
+      "title": "图书与补货",
+      "path": "pages/inventory.json"
+    },
+    {
+      "id": "incidents",
+      "title": "异常工单",
+      "path": "pages/incidents.json"
+    }
+  ],
+  "menu": [
+    {
+      "id": "operations",
+      "label": "运营调度",
+      "items": [
+        {
+          "id": "menu-dispatch",
+          "label": "调度看板",
+          "pageId": "dispatch"
+        },
+        {
+          "id": "menu-stations",
+          "label": "服务站点",
+          "pageId": "stations"
+        }
+      ]
+    },
+    {
+      "id": "support",
+      "label": "资源保障",
+      "items": [
+        {
+          "id": "menu-inventory",
+          "label": "图书与补货",
+          "pageId": "inventory"
+        },
+        {
+          "id": "menu-incidents",
+          "label": "异常工单",
+          "pageId": "incidents"
+        }
+      ]
+    }
+  ],
+  "createdAt": "2026-01-01T00:00:00.000Z",
+  "updatedAt": "2026-01-01T00:00:00.000Z"
+}

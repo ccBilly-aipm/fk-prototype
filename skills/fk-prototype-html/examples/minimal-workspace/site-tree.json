@@ -1,0 +1,48 @@
+{
+  "nodes": [
+    {
+      "id": "site-app",
+      "kind": "app",
+      "label": "订单原型",
+      "children": [
+        { "id": "site-act-export", "kind": "block", "label": "导出订单", "refId": "act-export" },
+        {
+          "id": "site-nav-orders",
+          "kind": "nav",
+          "label": "订单列表",
+          "refId": "nav-orders",
+          "children": [
+            {
+              "id": "site-page-orders",
+              "kind": "page",
+              "label": "订单列表",
+              "refId": "orders",
+              "children": [
+                { "id": "site-block-table", "kind": "block", "label": "订单表格", "refId": "orders-table" },
+                { "id": "site-overlay-drawer", "kind": "overlay", "label": "订单详情抽屉", "refId": "orders-drawer" }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "interactions": [
+    {
+      "id": "rule-open-detail",
+      "sourceNodeId": "site-block-table",
+      "trigger": "click",
+      "action": "open-drawer",
+      "targetNodeId": "site-overlay-drawer",
+      "payload": { "pageId": "orders", "drawerBlockId": "orders-drawer", "note": "点击「查看详情」打开抽屉" }
+    },
+    {
+      "id": "rule-export",
+      "sourceNodeId": "site-act-export",
+      "trigger": "click",
+      "action": "download-excel",
+      "targetNodeId": "site-block-table",
+      "payload": { "pageId": "orders", "fileName": "订单-2026-12.xlsx" }
+    }
+  ]
+}

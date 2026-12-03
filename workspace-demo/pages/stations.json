@@ -1,0 +1,257 @@
+{
+  "id": "stations",
+  "title": "服务站点",
+  "breadcrumb": [
+    "运营调度",
+    "服务站点"
+  ],
+  "activeVariantId": "default",
+  "variants": [
+    {
+      "id": "default",
+      "name": "站点清单",
+      "blocks": [
+        {
+          "id": "stations-heading",
+          "type": "PageHeader",
+          "props": {
+            "title": "服务站点",
+            "breadcrumb": [
+              "运营调度",
+              "服务站点"
+            ],
+            "description": "核对开站时段、现场容量和临时管制。",
+            "actions": [
+              {
+                "id": "return-to-routes",
+                "label": "返回调度看板",
+                "variant": "default",
+                "binding": {
+                  "action": "navigate-page",
+                  "payload": {
+                    "pageId": "dispatch"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "station-tabs",
+          "type": "StatusTabs",
+          "props": {
+            "statusKey": "status",
+            "activeTabId": "station-tabs-all",
+            "tabs": [
+              {
+                "id": "station-tabs-all",
+                "label": "全部",
+                "statusValue": "*",
+                "count": 6
+              },
+              {
+                "id": "station-tabs-ready",
+                "label": "开放",
+                "statusValue": "ready",
+                "count": 3
+              },
+              {
+                "id": "station-tabs-limited",
+                "label": "限流",
+                "statusValue": "limited",
+                "count": 1
+              },
+              {
+                "id": "station-tabs-closed",
+                "label": "暂停",
+                "statusValue": "closed",
+                "count": 2
+              }
+            ]
+          }
+        },
+        {
+          "id": "station-filter",
+          "type": "FilterBar",
+          "props": {
+            "showQuery": true,
+            "showReset": true,
+            "items": [
+              {
+                "id": "keyword",
+                "label": "关键字",
+                "controlType": "input",
+                "placeholder": "搜索站点或现场事项"
+              },
+              {
+                "id": "region",
+                "label": "片区",
+                "controlType": "select",
+                "columnKey": "region",
+                "options": [
+                  {
+                    "label": "全部片区",
+                    "value": ""
+                  },
+                  {
+                    "label": "河岸片区",
+                    "value": "river"
+                  },
+                  {
+                    "label": "松丘片区",
+                    "value": "hill"
+                  },
+                  {
+                    "label": "西湾片区",
+                    "value": "bay"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "station-table",
+          "type": "DataTable",
+          "props": {
+            "columns": [
+              {
+                "id": "col-name",
+                "key": "name",
+                "title": "站点",
+                "type": "text",
+                "width": 170
+              },
+              {
+                "id": "col-region",
+                "key": "region",
+                "title": "片区",
+                "type": "text",
+                "width": 110
+              },
+              {
+                "id": "col-window",
+                "key": "window",
+                "title": "开放时段",
+                "type": "text",
+                "width": 140
+              },
+              {
+                "id": "col-capacity",
+                "key": "capacity",
+                "title": "日接待上限",
+                "type": "number",
+                "width": 110
+              },
+              {
+                "id": "col-note",
+                "key": "note",
+                "title": "现场事项",
+                "type": "text",
+                "width": 220
+              },
+              {
+                "id": "col-status",
+                "key": "status",
+                "title": "状态",
+                "type": "status",
+                "width": 100,
+                "statusMap": [
+                  {
+                    "value": "ready",
+                    "label": "开放",
+                    "tone": "success"
+                  },
+                  {
+                    "value": "limited",
+                    "label": "限流",
+                    "tone": "warning"
+                  },
+                  {
+                    "value": "closed",
+                    "label": "暂停",
+                    "tone": "danger"
+                  }
+                ]
+              }
+            ],
+            "rows": [
+              {
+                "id": "station-table-r1",
+                "cells": {
+                  "name": "白桥站",
+                  "region": "河岸片区",
+                  "window": "09:00–18:00",
+                  "capacity": 120,
+                  "note": "服务台旁新增还书箱",
+                  "status": "ready"
+                }
+              },
+              {
+                "id": "station-table-r2",
+                "cells": {
+                  "name": "渡口站",
+                  "region": "河岸片区",
+                  "window": "11:00–16:00",
+                  "capacity": 70,
+                  "note": "入口施工，暂停车辆进场",
+                  "status": "closed"
+                }
+              },
+              {
+                "id": "station-table-r3",
+                "cells": {
+                  "name": "松丘广场站",
+                  "region": "松丘片区",
+                  "window": "09:30–17:30",
+                  "capacity": 150,
+                  "note": "10:30 开始绘本交换",
+                  "status": "ready"
+                }
+              },
+              {
+                "id": "station-table-r4",
+                "cells": {
+                  "name": "银杏坡站",
+                  "region": "松丘片区",
+                  "window": "12:00–19:00",
+                  "capacity": 80,
+                  "note": "闭站前 30 分钟停止登记",
+                  "status": "ready"
+                }
+              },
+              {
+                "id": "station-table-r5",
+                "cells": {
+                  "name": "潮汐站",
+                  "region": "西湾片区",
+                  "window": "13:00–17:00",
+                  "capacity": 64,
+                  "note": "单批最多 16 人入场",
+                  "status": "limited"
+                }
+              },
+              {
+                "id": "station-table-r6",
+                "cells": {
+                  "name": "造纸坊站",
+                  "region": "西湾片区",
+                  "window": "09:00–17:00",
+                  "capacity": 100,
+                  "note": "场地检修，按公告调整",
+                  "status": "closed"
+                }
+              }
+            ],
+            "selectable": true,
+            "showPagination": true,
+            "total": 6,
+            "pageSize": 6,
+            "emptyText": "没有符合当前条件的记录"
+          }
+        }
+      ]
+    }
+  ],
+  "updatedAt": "2026-01-01T00:00:00.000Z"
+}

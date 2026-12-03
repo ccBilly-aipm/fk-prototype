@@ -1,0 +1,71 @@
+{
+  "id": "approvals",
+  "title": "审批处理",
+  "breadcrumb": ["费用管理", "审批处理"],
+  "activeVariantId": "v-main",
+  "updatedAt": "2026-12-02T09:00:00.000Z",
+  "variants": [
+    {
+      "id": "v-main",
+      "name": "默认方案",
+      "blocks": [
+        {
+          "id": "ap-header",
+          "type": "PageHeader",
+          "props": {
+            "breadcrumb": ["费用管理", "审批处理"],
+            "title": "审批处理",
+            "description": "集中处理待审批的分摊调整单，支持填写审批意见与批量驳回。",
+            "actions": [
+              { "id": "act-approve", "label": "审批通过", "variant": "primary" },
+              { "id": "act-reject", "label": "驳回", "variant": "danger" }
+            ]
+          }
+        },
+        {
+          "id": "ap-form",
+          "type": "FormSection",
+          "props": {
+            "title": "审批意见",
+            "columns": 2,
+            "fields": [
+              { "id": "af-result", "label": "审批结果", "controlType": "radioCards", "required": true, "value": "approve", "options": [ { "label": "通过", "value": "approve" }, { "label": "驳回", "value": "reject" } ] },
+              { "id": "af-date", "label": "生效日期", "controlType": "date", "value": "2026-12-10" },
+              { "id": "af-note", "label": "审批意见", "controlType": "textarea", "placeholder": "驳回时必填", "span": 2 }
+            ]
+          }
+        },
+        {
+          "id": "ap-table",
+          "type": "DataTable",
+          "props": {
+            "selectable": false,
+            "showPagination": false,
+            "emptyText": "暂无待审批单据",
+            "columns": [
+              { "id": "ac-id", "key": "id", "title": "单据编号", "type": "text", "width": 160 },
+              { "id": "ac-applicant", "key": "applicant", "title": "申请人", "type": "text", "width": 120 },
+              { "id": "ac-amount", "key": "amount", "title": "金额（元）", "type": "number", "width": 140 },
+              {
+                "id": "ac-status",
+                "key": "status",
+                "title": "状态",
+                "type": "status",
+                "width": 110,
+                "statusMap": [
+                  { "value": "pending", "label": "待审批", "tone": "warning" },
+                  { "value": "approved", "label": "已通过", "tone": "success" }
+                ]
+              },
+              { "id": "ac-action", "key": "actions", "title": "操作", "type": "action", "width": 120, "actions": ["查看审批"] }
+            ],
+            "rows": [
+              { "id": "ar-2001", "cells": { "id": "FY-2026-1002", "applicant": "陈昊", "amount": 98620, "status": "pending" } },
+              { "id": "ar-2002", "cells": { "id": "FY-2026-1004", "applicant": "苏晴", "amount": 230880, "status": "pending" } }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

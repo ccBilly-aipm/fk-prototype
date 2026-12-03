@@ -1,0 +1,20 @@
+node_modules/
+dist/
+*.log
+.fk-server.pid
+.fk-launcher.lock
+.DS_Store
+Thumbs.db
+.env
+.env.*
+!.env.example
+
+# 用户本地生成的快照不入库，保留目录占位
+workspace-demo/.snapshots/*
+!workspace-demo/.snapshots/.gitkeep
+workspace-demo/reverse-imports/
+
+# 本地测试工作区、GUI 截图与工具临时目录
+test-workspace/
+gui-test-screenshots/
+.video_agent/

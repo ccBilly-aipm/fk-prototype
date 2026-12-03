@@ -1,0 +1,313 @@
+{
+  "nodes": [
+    {
+      "id": "tree-root",
+      "kind": "app",
+      "label": "流动图书馆 · 调度中心",
+      "children": [
+        {
+          "id": "tree-home-action",
+          "kind": "block",
+          "label": "顶栏返回调度",
+          "refId": "global-dispatch"
+        },
+        {
+          "id": "tree-nav-dispatch",
+          "kind": "nav",
+          "label": "调度看板",
+          "refId": "nav-dispatch",
+          "children": [
+            {
+              "id": "tree-page-dispatch",
+              "kind": "page",
+              "label": "调度看板",
+              "refId": "dispatch",
+              "children": [
+                {
+                  "id": "tree-route-create",
+                  "kind": "block",
+                  "label": "新增路线排班",
+                  "refId": "new-route"
+                },
+                {
+                  "id": "tree-route-stations",
+                  "kind": "block",
+                  "label": "查看服务站点",
+                  "refId": "open-stations"
+                },
+                {
+                  "id": "tree-route-table",
+                  "kind": "block",
+                  "label": "路线明细表",
+                  "refId": "route-table"
+                },
+                {
+                  "id": "tree-route-drawer",
+                  "kind": "overlay",
+                  "label": "编辑路线调度",
+                  "refId": "route-drawer"
+                },
+                {
+                  "id": "tree-route-help",
+                  "kind": "overlay",
+                  "label": "排班口径",
+                  "refId": "route-help"
+                },
+                {
+                  "id": "tree-route-export",
+                  "kind": "block",
+                  "label": "路线表下载",
+                  "refId": "route-export"
+                },
+                {
+                  "id": "tree-route-tabs",
+                  "kind": "tab",
+                  "label": "需改线",
+                  "refId": "route-tabs-blocked"
+                },
+                {
+                  "id": "tree-route-picker",
+                  "kind": "block",
+                  "label": "片区级联选择",
+                  "refId": "route-station-picker"
+                },
+                {
+                  "id": "tree-route-tooltip",
+                  "kind": "block",
+                  "label": "装载规则",
+                  "refId": "route-tooltip"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tree-nav-stations",
+          "kind": "nav",
+          "label": "服务站点",
+          "refId": "nav-stations",
+          "children": [
+            {
+              "id": "tree-page-stations",
+              "kind": "page",
+              "label": "服务站点",
+              "refId": "stations",
+              "children": [
+                {
+                  "id": "tree-station-table",
+                  "kind": "block",
+                  "label": "站点清单",
+                  "refId": "station-table"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tree-nav-inventory",
+          "kind": "nav",
+          "label": "图书与补货",
+          "refId": "nav-inventory",
+          "children": [
+            {
+              "id": "tree-page-inventory",
+              "kind": "page",
+              "label": "图书与补货",
+              "refId": "inventory",
+              "children": [
+                {
+                  "id": "tree-stock-table",
+                  "kind": "block",
+                  "label": "库存台账",
+                  "refId": "inventory-table"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tree-nav-incidents",
+          "kind": "nav",
+          "label": "异常工单",
+          "refId": "nav-incidents",
+          "children": [
+            {
+              "id": "tree-page-incidents",
+              "kind": "page",
+              "label": "异常工单",
+              "refId": "incidents",
+              "children": [
+                {
+                  "id": "tree-incident-table",
+                  "kind": "block",
+                  "label": "工单列表",
+                  "refId": "incident-table"
+                },
+                {
+                  "id": "tree-incident-drawer",
+                  "kind": "overlay",
+                  "label": "异常处理",
+                  "refId": "incident-drawer"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "interactions": [
+    {
+      "id": "navigate-dispatch",
+      "sourceNodeId": "tree-nav-dispatch",
+      "trigger": "click",
+      "action": "navigate-page",
+      "targetNodeId": "tree-page-dispatch",
+      "payload": {
+        "pageId": "dispatch"
+      }
+    },
+    {
+      "id": "navigate-stations",
+      "sourceNodeId": "tree-nav-stations",
+      "trigger": "click",
+      "action": "navigate-page",
+      "targetNodeId": "tree-page-stations",
+      "payload": {
+        "pageId": "stations"
+      }
+    },
+    {
+      "id": "navigate-inventory",
+      "sourceNodeId": "tree-nav-inventory",
+      "trigger": "click",
+      "action": "navigate-page",
+      "targetNodeId": "tree-page-inventory",
+      "payload": {
+        "pageId": "inventory"
+      }
+    },
+    {
+      "id": "navigate-incidents",
+      "sourceNodeId": "tree-nav-incidents",
+      "trigger": "click",
+      "action": "navigate-page",
+      "targetNodeId": "tree-page-incidents",
+      "payload": {
+        "pageId": "incidents"
+      }
+    },
+    {
+      "id": "shell-return",
+      "sourceNodeId": "tree-home-action",
+      "trigger": "click",
+      "action": "navigate-page",
+      "targetNodeId": "tree-page-dispatch",
+      "payload": {
+        "pageId": "dispatch"
+      }
+    },
+    {
+      "id": "create-route",
+      "sourceNodeId": "tree-route-create",
+      "trigger": "click",
+      "action": "open-drawer",
+      "targetNodeId": "tree-route-drawer",
+      "payload": {
+        "pageId": "dispatch",
+        "drawerBlockId": "route-drawer"
+      }
+    },
+    {
+      "id": "route-to-stations",
+      "sourceNodeId": "tree-route-stations",
+      "trigger": "click",
+      "action": "navigate-page",
+      "targetNodeId": "tree-page-stations",
+      "payload": {
+        "pageId": "stations"
+      }
+    },
+    {
+      "id": "edit-route-row",
+      "sourceNodeId": "tree-route-table",
+      "trigger": "click",
+      "action": "open-drawer",
+      "targetNodeId": "tree-route-drawer",
+      "payload": {
+        "pageId": "dispatch",
+        "drawerBlockId": "route-drawer",
+        "sourceActionId": "edit-route"
+      }
+    },
+    {
+      "id": "open-help",
+      "sourceNodeId": "tree-route-help",
+      "trigger": "click",
+      "action": "open-modal",
+      "targetNodeId": "tree-route-help",
+      "payload": {
+        "pageId": "dispatch",
+        "modalBlockId": "route-help"
+      }
+    },
+    {
+      "id": "export-routes",
+      "sourceNodeId": "tree-route-export",
+      "trigger": "click",
+      "action": "download-excel",
+      "targetNodeId": "tree-route-export",
+      "payload": {
+        "pageId": "dispatch",
+        "excelBlockId": "route-export",
+        "templateAssetPath": "assets/excel/route-plan.csv",
+        "fileName": "route-plan.csv"
+      }
+    },
+    {
+      "id": "show-blocked",
+      "sourceNodeId": "tree-route-tabs",
+      "trigger": "click",
+      "action": "switch-tab",
+      "targetNodeId": "tree-route-tabs",
+      "payload": {
+        "pageId": "dispatch",
+        "tabId": "route-tabs-blocked"
+      }
+    },
+    {
+      "id": "picker-alert",
+      "sourceNodeId": "tree-route-picker",
+      "trigger": "change",
+      "action": "show-tooltip",
+      "targetNodeId": "tree-route-tooltip",
+      "payload": {
+        "pageId": "dispatch",
+        "tooltipBlockId": "route-tooltip"
+      }
+    },
+    {
+      "id": "load-tip",
+      "sourceNodeId": "tree-route-tooltip",
+      "trigger": "hover",
+      "action": "show-tooltip",
+      "targetNodeId": "tree-route-tooltip",
+      "payload": {
+        "pageId": "dispatch",
+        "tooltipBlockId": "route-tooltip"
+      }
+    },
+    {
+      "id": "edit-incident-row",
+      "sourceNodeId": "tree-incident-table",
+      "trigger": "click",
+      "action": "open-drawer",
+      "targetNodeId": "tree-incident-drawer",
+      "payload": {
+        "pageId": "incidents",
+        "drawerBlockId": "incident-drawer",
+        "sourceActionId": "review-incident"
+      }
+    }
+  ]
+}

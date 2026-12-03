@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+/*
+ * B 端基础设计 token（全项目唯一事实源）。
+ * 品牌蓝收口：#3370ff 与 #165dff 统一为 --color-brand；
+ * 中性色收口：#8f959e→ink-4、#dcdfe6/#e5e6eb→line、#eff0f1/#f0f1f3/#f7f8fa→fill、
+ *            #b3b8bf→placeholder、#f54a45→danger、#2ea121/#34c724→success。
+ */
+@theme {
+  /* 品牌色 */
+  --color-brand: #3370ff; /* 品牌蓝（唯一） */
+  --color-brand-strong: #245bdb; /* 主按钮 hover 加深 */
+  --color-brand-line: #bedaff; /* 品牌浅描边（选中/激活） */
+  --color-brand-soft: #e8f3ff; /* 品牌浅底 */
+  --color-brand-softer: #f0f4ff; /* 品牌极浅底/悬停底 */
+  --color-brand-muted: #e1eaff; /* 顶栏激活底 */
+  --color-brand-disabled: #a8c3ff; /* 主按钮禁用底 */
+
+  /* 中性文字 */
+  --color-ink: #1f2329; /* 标题/主文字 */
+  --color-ink-2: #4e5969; /* 正文 */
+  --color-ink-3: #646a73; /* 辅助文字 */
+  --color-ink-4: #86909c; /* 弱化/计数 */
+  --color-ink-disabled: #a8abb2; /* 禁用文字 */
+  --color-placeholder: #bbbfc4; /* 占位/极弱提示 */
+
+  /* 中性描边 */
+  --color-line: #dee0e3; /* 常规描边 */
+  --color-line-strong: #c9cdd4; /* 虚线/强描边 */
+
+  /* 中性底色 */
+  --color-fill: #f2f3f5; /* 悬停底/表头/斑马纹 */
+  --color-fill-faint: #fafbfc; /* 近白底 */
+  --color-fill-disabled: #f5f6f8; /* 禁用底 */
+
+  /* 语义色 */
+  --color-danger: #f53f3f;
+  --color-danger-hover: #f76560;
+  --color-danger-soft: #fef1f1;
+  --color-danger-line: #fde2e2;
+  --color-success: #00b42a;
+  --color-success-line: #7be188;
+  --color-success-soft: #e8ffea;
+  --color-warning: #d25f00;
+  --color-warning-line: #ffcf8b;
+  --color-warning-soft: #fff3e8;
+  --color-warning-icon: #ff8800;
+  --color-mark: #e34d3f; /* 改版标注红虚线 */
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 画布空格平移：按住空格为抓手、拖动中为握拳；覆盖子元素自身的光标 */
+[data-canvas-pan='armed'],
+[data-canvas-pan='armed'] * {
+  cursor: grab !important;
+}
+
+[data-canvas-pan='dragging'],
+[data-canvas-pan='dragging'] * {
+  cursor: grabbing !important;
+}

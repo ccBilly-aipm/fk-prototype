@@ -1,0 +1,225 @@
+{
+  "id": "overview",
+  "title": "费用总览",
+  "breadcrumb": ["费用管理", "费用总览"],
+  "activeVariantId": "v-main",
+  "updatedAt": "2026-12-02T09:00:00.000Z",
+  "variants": [
+    {
+      "id": "v-main",
+      "name": "默认方案",
+      "blocks": [
+        {
+          "id": "ov-header",
+          "type": "PageHeader",
+          "props": {
+            "breadcrumb": ["费用管理", "费用总览"],
+            "title": "费用总览",
+            "description": "汇总各部门 11 月分摊结果，支持筛选、查看审批详情与导出明细。",
+            "actions": [
+              { "id": "act-new", "label": "新建调整单", "variant": "primary" },
+              { "id": "act-export", "label": "导出分摊明细" }
+            ]
+          }
+        },
+        {
+          "id": "ov-kpi",
+          "type": "KpiGroup",
+          "props": {
+            "columns": 4,
+            "items": [
+              { "id": "kpi-total", "label": "审批单总数", "value": "128", "unit": "单", "delta": "较上月 +16", "deltaTone": "success" },
+              { "id": "kpi-pending", "label": "待审批", "value": "23", "unit": "单", "tone": "warning", "delta": "今日新增 5", "deltaTone": "warning" },
+              { "id": "kpi-amount", "label": "11 月分摊金额", "value": "1,284,560.35", "unit": "元", "delta": "环比 +6.8%", "deltaTone": "danger" },
+              { "id": "kpi-coverage", "label": "规则覆盖率", "value": "93.5", "unit": "%", "delta": "较上月 +1.2pp", "deltaTone": "success" }
+            ]
+          }
+        },
+        {
+          "id": "ov-banner",
+          "type": "FreeHtmlBlock",
+          "props": {
+            "mode": "inline",
+            "html": "<div style=\"padding:12px 16px;border:1px solid #f5c26b;background:#fff8e8;border-radius:8px;color:#8a5a00;font-size:13px\">11 月分摊结果已于 12 月 3 日 02:00 自动出具，如有异议请在 12 月 10 日前提交调整单。</div>"
+          }
+        },
+        {
+          "id": "ov-tabs",
+          "type": "StatusTabs",
+          "props": {
+            "activeTabId": "tab-all",
+            "tabs": [
+              { "id": "tab-all", "label": "全部", "count": 128 },
+              { "id": "tab-pending", "label": "待审批", "count": 23 },
+              { "id": "tab-approved", "label": "已通过", "count": 96 }
+            ],
+            "actions": [{ "id": "act-sync", "label": "同步平台账号" }]
+          }
+        },
+        {
+          "id": "ov-filter",
+          "type": "FilterBar",
+          "props": {
+            "showQuery": true,
+            "showReset": true,
+            "items": [
+              { "id": "f-keyword", "label": "关键字", "controlType": "input", "placeholder": "单据编号 / 申请人" },
+              {
+                "id": "f-org",
+                "label": "归属组织",
+                "controlType": "select",
+                "placeholder": "请选择",
+                "options": [
+                  { "label": "半导体显示事业部", "value": "display" },
+                  { "label": "新能源科技事业部", "value": "energy" }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "ov-table",
+          "type": "DataTable",
+          "props": {
+            "selectable": true,
+            "showPagination": true,
+            "pageSize": 4,
+            "total": 6,
+            "emptyText": "暂无符合条件的分摊单",
+            "columns": [
+              { "id": "c-id", "key": "id", "title": "单据编号", "type": "text", "width": 160 },
+              { "id": "c-applicant", "key": "applicant", "title": "申请人", "type": "text", "width": 120 },
+              { "id": "c-org", "key": "org", "title": "归属组织", "type": "text", "width": 180 },
+              { "id": "c-amount", "key": "amount", "title": "金额（元）", "type": "number", "width": 140 },
+              {
+                "id": "c-status",
+                "key": "status",
+                "title": "审批状态",
+                "type": "status",
+                "width": 110,
+                "statusMap": [
+                  { "value": "pending", "label": "待审批", "tone": "warning" },
+                  { "value": "approved", "label": "已通过", "tone": "success" },
+                  { "value": "rejected", "label": "已驳回", "tone": "danger" }
+                ]
+              },
+              { "id": "c-action", "key": "actions", "title": "操作", "type": "action", "width": 110, "actions": ["查看详情"] }
+            ],
+            "rows": [
+              { "id": "r-1001", "cells": { "id": "FY-2026-1001", "applicant": "林妍", "org": "半导体显示事业部", "amount": 128460.5, "status": "pending" } },
+              { "id": "r-1002", "cells": { "id": "FY-2026-1002", "applicant": "陈昊", "org": "新能源科技事业部", "amount": 98620, "status": "pending" } },
+              { "id": "r-1003", "cells": { "id": "FY-2026-1003", "applicant": "周舟", "org": "半导体显示事业部", "amount": 45210.75, "status": "approved" } },
+              { "id": "r-1004", "cells": { "id": "FY-2026-1004", "applicant": "苏晴", "org": "新能源科技事业部", "amount": 230880, "status": "pending" } },
+              { "id": "r-1005", "cells": { "id": "FY-2026-1005", "applicant": "赵铭", "org": "半导体显示事业部", "amount": 67200, "status": "approved" } },
+              { "id": "r-1006", "cells": { "id": "FY-2026-1006", "applicant": "何洁", "org": "新能源科技事业部", "amount": 15980.4, "status": "rejected" } }
+            ]
+          }
+        },
+        {
+          "id": "ov-grid",
+          "type": "GridContainer",
+          "props": { "layout": "two-col", "gap": 16 },
+          "children": [
+            {
+              "id": "ov-form",
+              "type": "FormSection",
+              "props": {
+                "title": "分摊规则设置",
+                "columns": 2,
+                "fields": [
+                  { "id": "ff-rule-name", "label": "规则名称", "controlType": "input", "required": true, "placeholder": "如：按部门人数分摊", "value": "按部门人数分摊" },
+                  { "id": "ff-rule-scope", "label": "适用范围", "controlType": "select", "value": "display", "options": [ { "label": "半导体显示事业部", "value": "display" }, { "label": "新能源科技事业部", "value": "energy" } ] },
+                  { "id": "ff-rule-ratio", "label": "人数占比", "controlType": "number", "value": 45, "hint": "按 11 月在职人数计算" },
+                  { "id": "ff-rule-auto", "label": "自动出具分摊单", "controlType": "switch", "value": true }
+                ]
+              }
+            },
+            {
+              "id": "ov-dropdown",
+              "type": "dropdown-select",
+              "props": {
+                "label": "分摊方式（级联选择）",
+                "placeholder": "请选择分摊方式",
+                "multiple": false,
+                "searchable": true,
+                "options": [
+                  {
+                    "label": "按组织分摊",
+                    "value": "org",
+                    "children": [
+                      { "label": "按部门人数", "value": "org-headcount" },
+                      { "label": "按部门费用", "value": "org-expense" }
+                    ]
+                  },
+                  { "label": "按成本中心分摊", "value": "cost-center" }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "ov-tooltip",
+          "type": "tooltip-field",
+          "props": {
+            "label": "11 月分摊金额（元）",
+            "value": "¥1,284,560.35",
+            "trigger": "hover",
+            "popoverTitle": "费用口径说明",
+            "popoverContent": "含税金额，口径为 11 月 1 日 00:00 至 11 月 30 日 24:00 的平台实际消耗，汇率按 11 月 30 日中行现汇卖出价折算。",
+            "required": true
+          }
+        },
+        {
+          "id": "ov-excel",
+          "type": "excel-action",
+          "props": {
+            "buttonText": "下载分摊明细",
+            "fileName": "分摊明细-2026-11.csv",
+            "columns": [
+              { "key": "id", "title": "单据编号", "width": 160 },
+              { "key": "applicant", "title": "申请人", "width": 120 },
+              { "key": "org", "title": "归属组织", "width": 180 },
+              { "key": "amount", "title": "金额（元）", "width": 140 }
+            ],
+            "sampleRows": [
+              { "id": "FY-2026-1001", "applicant": "林妍", "org": "半导体显示事业部", "amount": 128460.5 },
+              { "id": "FY-2026-1002", "applicant": "陈昊", "org": "新能源科技事业部", "amount": 98620 }
+            ],
+            "templateAssetPath": "assets/excel/allocation-sample.csv"
+          }
+        },
+        {
+          "id": "ov-drawer",
+          "type": "modal-drawer",
+          "props": {
+            "mode": "drawer",
+            "triggerLabel": "查看详情",
+            "title": "审批详情",
+            "width": 480,
+            "description": "单据 FY-2026-1001 · 半导体显示事业部 · 待审批",
+            "fields": [
+              { "id": "df-applicant", "label": "申请人", "controlType": "input", "value": "林妍" },
+              { "id": "df-amount", "label": "分摊金额（元）", "controlType": "number", "value": 128460.5 },
+              { "id": "df-note", "label": "审批意见", "controlType": "textarea", "placeholder": "请输入审批意见", "span": 2 }
+            ]
+          }
+        },
+        {
+          "id": "ov-modal",
+          "type": "modal-drawer",
+          "props": {
+            "mode": "modal",
+            "triggerLabel": "批量导入",
+            "title": "批量导入分摊单",
+            "width": 560,
+            "content": "支持 .xlsx / .csv，首行需为表头：单据编号、申请人、归属组织、金额。",
+            "fields": [
+              { "id": "mf-file", "label": "导入文件", "controlType": "input", "placeholder": "选择文件后自动校验表头" },
+              { "id": "mf-org", "label": "默认归属组织", "controlType": "select", "value": "display", "options": [ { "label": "半导体显示事业部", "value": "display" }, { "label": "新能源科技事业部", "value": "energy" } ] }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

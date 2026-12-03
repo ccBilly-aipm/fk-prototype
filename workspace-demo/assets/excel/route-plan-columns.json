@@ -1,0 +1,76 @@
+{
+  "columns": [
+    {
+      "id": "col-code",
+      "key": "code",
+      "title": "路线编号",
+      "type": "text",
+      "width": 95
+    },
+    {
+      "id": "col-name",
+      "key": "name",
+      "title": "调度线路",
+      "type": "text",
+      "width": 165
+    },
+    {
+      "id": "col-region",
+      "key": "region",
+      "title": "片区",
+      "type": "text",
+      "width": 110
+    },
+    {
+      "id": "col-vehicle",
+      "key": "vehicle",
+      "title": "车辆",
+      "type": "text",
+      "width": 92
+    },
+    {
+      "id": "col-window",
+      "key": "window",
+      "title": "服务时段",
+      "type": "text",
+      "width": 125
+    },
+    {
+      "id": "col-books",
+      "key": "books",
+      "title": "装载册数",
+      "type": "number",
+      "width": 95,
+      "align": "right"
+    },
+    {
+      "id": "col-status",
+      "key": "status",
+      "title": "状态",
+      "type": "status",
+      "width": 100,
+      "statusMap": [
+        {
+          "value": "planned",
+          "label": "待出车",
+          "tone": "default"
+        },
+        {
+          "value": "running",
+          "label": "服务中",
+          "tone": "info"
+        },
+        {
+          "value": "done",
+          "label": "已完成",
+          "tone": "success"
+        },
+        {
+          "value": "blocked",
+          "label": "需改线",
+          "tone": "danger"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "name": "订单原型",
+  "pages": [{ "id": "orders", "title": "订单列表", "path": "pages/orders.json" }],
+  "menu": [],
+  "updatedAt": "2026-12-02T09:00:00.000Z"
+}

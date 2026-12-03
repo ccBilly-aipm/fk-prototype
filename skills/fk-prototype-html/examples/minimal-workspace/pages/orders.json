@@ -1,0 +1,63 @@
+{
+  "id": "orders",
+  "title": "订单列表",
+  "breadcrumb": ["订单管理", "订单列表"],
+  "activeVariantId": "v-main",
+  "updatedAt": "2026-12-02T09:00:00.000Z",
+  "variants": [
+    {
+      "id": "v-main",
+      "name": "默认方案",
+      "blocks": [
+        {
+          "id": "orders-header",
+          "type": "PageHeader",
+          "props": {
+            "breadcrumb": ["订单管理", "订单列表"],
+            "title": "订单列表",
+            "actions": [{ "id": "act-export", "label": "导出订单" }]
+          }
+        },
+        {
+          "id": "orders-table",
+          "type": "DataTable",
+          "props": {
+            "showPagination": true,
+            "pageSize": 10,
+            "columns": [
+              { "id": "c-no", "key": "no", "title": "订单号", "type": "text", "width": 160 },
+              { "id": "c-amount", "key": "amount", "title": "金额（元）", "type": "number", "width": 140 },
+              {
+                "id": "c-status",
+                "key": "status",
+                "title": "状态",
+                "type": "status",
+                "width": 110,
+                "statusMap": [
+                  { "value": "pending", "label": "待支付", "tone": "warning" },
+                  { "value": "paid", "label": "已支付", "tone": "success" }
+                ]
+              },
+              { "id": "c-action", "key": "actions", "title": "操作", "type": "action", "width": 100, "actions": ["查看详情"] }
+            ],
+            "rows": [
+              { "id": "r-1", "cells": { "no": "SO-2026-001", "amount": 1280, "status": "pending" } },
+              { "id": "r-2", "cells": { "no": "SO-2026-002", "amount": 980, "status": "paid" } }
+            ]
+          }
+        },
+        {
+          "id": "orders-drawer",
+          "type": "modal-drawer",
+          "props": {
+            "mode": "drawer",
+            "triggerLabel": "查看详情",
+            "title": "订单详情",
+            "width": 480,
+            "content": "订单 SO-2026-001"
+          }
+        }
+      ]
+    }
+  ]
+}

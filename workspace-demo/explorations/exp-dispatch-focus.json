@@ -1,0 +1,129 @@
+{
+  "id": "exp-dispatch-focus",
+  "title": "调度首屏方案探索",
+  "prompt": "调度员上班后的第一屏，应该先看到车次还是异常？",
+  "targetPageId": "dispatch",
+  "createdAt": "2026-01-01T00:00:00.000Z",
+  "variants": [
+    {
+      "variantId": "throughput",
+      "label": "运力优先",
+      "summary": "强调车辆利用和覆盖片区。",
+      "blocks": [
+        {
+          "id": "explore-service",
+          "type": "KpiGroup",
+          "props": {
+            "columns": 2,
+            "items": [
+              {
+                "id": "explore-service-1",
+                "label": "可用车辆",
+                "value": "5",
+                "unit": "台",
+                "delta": "待出车 4 条线路",
+                "deltaTone": "info",
+                "tone": "info"
+              },
+              {
+                "id": "explore-service-2",
+                "label": "完成线路",
+                "value": "2",
+                "unit": "条",
+                "delta": "平均停靠 40 分钟",
+                "deltaTone": "success",
+                "tone": "success"
+              }
+            ]
+          }
+        },
+        {
+          "id": "explore-notice",
+          "type": "FreeHtmlBlock",
+          "props": {
+            "mode": "file",
+            "filename": "service-window.html",
+            "height": 112
+          }
+        }
+      ]
+    },
+    {
+      "variantId": "risks",
+      "label": "异常优先",
+      "summary": "把需要改线和补货的事项放到首屏。",
+      "blocks": [
+        {
+          "id": "explore-risk",
+          "type": "KpiGroup",
+          "props": {
+            "columns": 2,
+            "items": [
+              {
+                "id": "explore-risk-1",
+                "label": "需改线路",
+                "value": "2",
+                "unit": "条",
+                "delta": "河岸、西湾各 1 条",
+                "deltaTone": "danger",
+                "tone": "danger"
+              },
+              {
+                "id": "explore-risk-2",
+                "label": "待补货批次",
+                "value": "2",
+                "unit": "批",
+                "delta": "优先配送少儿绘本",
+                "deltaTone": "warning",
+                "tone": "warning"
+              }
+            ]
+          }
+        },
+        {
+          "id": "explore-risk-table",
+          "type": "DataTable",
+          "props": {
+            "columns": [
+              {
+                "id": "col-zone",
+                "key": "zone",
+                "title": "片区",
+                "type": "text",
+                "width": 110
+              },
+              {
+                "id": "col-task",
+                "key": "task",
+                "title": "优先事项",
+                "type": "text",
+                "width": 220
+              }
+            ],
+            "rows": [
+              {
+                "id": "explore-risk-table-r1",
+                "cells": {
+                  "zone": "河岸",
+                  "task": "为渡口站安排替代停车点"
+                }
+              },
+              {
+                "id": "explore-risk-table-r2",
+                "cells": {
+                  "zone": "西湾",
+                  "task": "确认潮汐站接待上限"
+                }
+              }
+            ],
+            "selectable": true,
+            "showPagination": true,
+            "total": 2,
+            "pageSize": 6,
+            "emptyText": "没有符合当前条件的记录"
+          }
+        }
+      ]
+    }
+  ]
+}

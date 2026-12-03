@@ -1,0 +1,458 @@
+{
+  "id": "tpl-route-board",
+  "name": "调度列表与编辑抽屉",
+  "description": "可复用的状态页签、筛选栏、路线表和编辑面板。",
+  "category": "page-skeleton",
+  "tags": [
+    "调度",
+    "表格",
+    "抽屉"
+  ],
+  "blocks": [
+    {
+      "id": "route-tabs",
+      "type": "StatusTabs",
+      "props": {
+        "statusKey": "status",
+        "activeTabId": "route-tabs-all",
+        "tabs": [
+          {
+            "id": "route-tabs-all",
+            "label": "全部",
+            "statusValue": "*",
+            "count": 10
+          },
+          {
+            "id": "route-tabs-planned",
+            "label": "待出车",
+            "statusValue": "planned",
+            "count": 4
+          },
+          {
+            "id": "route-tabs-running",
+            "label": "服务中",
+            "statusValue": "running",
+            "count": 2
+          },
+          {
+            "id": "route-tabs-done",
+            "label": "已完成",
+            "statusValue": "done",
+            "count": 2
+          },
+          {
+            "id": "route-tabs-blocked",
+            "label": "需改线",
+            "statusValue": "blocked",
+            "count": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "route-template-filter",
+      "type": "FilterBar",
+      "props": {
+        "showQuery": true,
+        "showReset": true,
+        "items": [
+          {
+            "id": "keyword",
+            "label": "关键字",
+            "controlType": "input",
+            "placeholder": "搜索路线"
+          },
+          {
+            "id": "region",
+            "label": "片区",
+            "controlType": "select",
+            "columnKey": "region",
+            "options": [
+              {
+                "label": "全部片区",
+                "value": ""
+              },
+              {
+                "label": "河岸片区",
+                "value": "river"
+              },
+              {
+                "label": "松丘片区",
+                "value": "hill"
+              },
+              {
+                "label": "西湾片区",
+                "value": "bay"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "route-table",
+      "type": "DataTable",
+      "props": {
+        "columns": [
+          {
+            "id": "col-code",
+            "key": "code",
+            "title": "路线编号",
+            "type": "text",
+            "width": 95
+          },
+          {
+            "id": "col-name",
+            "key": "name",
+            "title": "调度线路",
+            "type": "text",
+            "width": 165
+          },
+          {
+            "id": "col-region",
+            "key": "region",
+            "title": "片区",
+            "type": "text",
+            "width": 110
+          },
+          {
+            "id": "col-vehicle",
+            "key": "vehicle",
+            "title": "车辆",
+            "type": "text",
+            "width": 92
+          },
+          {
+            "id": "col-window",
+            "key": "window",
+            "title": "服务时段",
+            "type": "text",
+            "width": 125
+          },
+          {
+            "id": "col-books",
+            "key": "books",
+            "title": "装载册数",
+            "type": "number",
+            "width": 95,
+            "align": "right"
+          },
+          {
+            "id": "col-status",
+            "key": "status",
+            "title": "状态",
+            "type": "status",
+            "width": 100,
+            "statusMap": [
+              {
+                "value": "planned",
+                "label": "待出车",
+                "tone": "default"
+              },
+              {
+                "value": "running",
+                "label": "服务中",
+                "tone": "info"
+              },
+              {
+                "value": "done",
+                "label": "已完成",
+                "tone": "success"
+              },
+              {
+                "value": "blocked",
+                "label": "需改线",
+                "tone": "danger"
+              }
+            ]
+          },
+          {
+            "id": "col-actions",
+            "key": "actions",
+            "title": "操作",
+            "type": "action",
+            "width": 108,
+            "actions": [
+              {
+                "id": "edit-route",
+                "label": "调整排班",
+                "variant": "default",
+                "binding": {
+                  "action": "open-drawer",
+                  "payload": {
+                    "drawerBlockId": "route-drawer"
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "rows": [
+          {
+            "id": "route-table-r1",
+            "cells": {
+              "code": "RV-01",
+              "name": "河岸晨间线",
+              "region": "河岸片区",
+              "vehicle": "书车 01",
+              "window": "09:00–11:30",
+              "books": 420,
+              "status": "running"
+            }
+          },
+          {
+            "id": "route-table-r2",
+            "cells": {
+              "code": "RV-02",
+              "name": "白桥社区专线",
+              "region": "河岸片区",
+              "vehicle": "书车 02",
+              "window": "13:00–15:30",
+              "books": 300,
+              "status": "planned"
+            }
+          },
+          {
+            "id": "route-table-r3",
+            "cells": {
+              "code": "HL-03",
+              "name": "松丘亲子线",
+              "region": "松丘片区",
+              "vehicle": "书车 03",
+              "window": "10:00–12:00",
+              "books": 280,
+              "status": "planned"
+            }
+          },
+          {
+            "id": "route-table-r4",
+            "cells": {
+              "code": "BY-04",
+              "name": "西湾校区线",
+              "region": "西湾片区",
+              "vehicle": "书车 04",
+              "window": "08:30–11:00",
+              "books": 360,
+              "status": "done"
+            }
+          },
+          {
+            "id": "route-table-r5",
+            "cells": {
+              "code": "RV-05",
+              "name": "渡口午间线",
+              "region": "河岸片区",
+              "vehicle": "书车 02",
+              "window": "11:00–12:30",
+              "books": 210,
+              "status": "blocked"
+            }
+          },
+          {
+            "id": "route-table-r6",
+            "cells": {
+              "code": "HL-06",
+              "name": "银杏坡晚间线",
+              "region": "松丘片区",
+              "vehicle": "书车 03",
+              "window": "16:00–18:00",
+              "books": 260,
+              "status": "planned"
+            }
+          },
+          {
+            "id": "route-table-r7",
+            "cells": {
+              "code": "BY-07",
+              "name": "潮汐广场线",
+              "region": "西湾片区",
+              "vehicle": "书车 04",
+              "window": "14:00–16:30",
+              "books": 340,
+              "status": "running"
+            }
+          },
+          {
+            "id": "route-table-r8",
+            "cells": {
+              "code": "HL-08",
+              "name": "风铃社区线",
+              "region": "松丘片区",
+              "vehicle": "书车 01",
+              "window": "14:00–15:30",
+              "books": 240,
+              "status": "done"
+            }
+          },
+          {
+            "id": "route-table-r9",
+            "cells": {
+              "code": "BY-09",
+              "name": "造纸坊补给线",
+              "region": "西湾片区",
+              "vehicle": "书车 05",
+              "window": "15:30–17:30",
+              "books": 180,
+              "status": "blocked"
+            }
+          },
+          {
+            "id": "route-table-r10",
+            "cells": {
+              "code": "RV-10",
+              "name": "石阶回收线",
+              "region": "河岸片区",
+              "vehicle": "书车 05",
+              "window": "17:00–19:00",
+              "books": 160,
+              "status": "planned"
+            }
+          }
+        ],
+        "selectable": true,
+        "showPagination": true,
+        "total": 10,
+        "pageSize": 6,
+        "emptyText": "没有符合当前条件的记录"
+      }
+    },
+    {
+      "id": "route-drawer",
+      "type": "modal-drawer",
+      "props": {
+        "mode": "drawer",
+        "triggerLabel": "编辑调度记录",
+        "title": "编辑路线调度",
+        "description": "填写派车信息。提交后可在预览表格中核对。",
+        "width": 520,
+        "fields": [
+          {
+            "id": "field-code",
+            "label": "路线编号",
+            "controlType": "input",
+            "required": true,
+            "placeholder": "如 RV-11"
+          },
+          {
+            "id": "field-name",
+            "label": "调度线路",
+            "controlType": "input",
+            "required": true,
+            "placeholder": "如 灯塔亲子线"
+          },
+          {
+            "id": "field-region",
+            "label": "服务片区",
+            "controlType": "select",
+            "required": true,
+            "options": [
+              {
+                "label": "河岸片区",
+                "value": "河岸片区"
+              },
+              {
+                "label": "松丘片区",
+                "value": "松丘片区"
+              },
+              {
+                "label": "西湾片区",
+                "value": "西湾片区"
+              }
+            ]
+          },
+          {
+            "id": "field-vehicle",
+            "label": "车辆",
+            "controlType": "select",
+            "required": true,
+            "options": [
+              {
+                "label": "书车 01",
+                "value": "书车 01"
+              },
+              {
+                "label": "书车 02",
+                "value": "书车 02"
+              },
+              {
+                "label": "书车 03",
+                "value": "书车 03"
+              },
+              {
+                "label": "书车 04",
+                "value": "书车 04"
+              },
+              {
+                "label": "书车 05",
+                "value": "书车 05"
+              }
+            ]
+          },
+          {
+            "id": "field-window",
+            "label": "服务时段",
+            "controlType": "input",
+            "required": true,
+            "placeholder": "如 12:30–14:30"
+          },
+          {
+            "id": "field-books",
+            "label": "装载册数",
+            "controlType": "number",
+            "required": true,
+            "value": 200
+          },
+          {
+            "id": "field-status",
+            "label": "路线状态",
+            "controlType": "select",
+            "required": true,
+            "value": "planned",
+            "options": [
+              {
+                "label": "待出车",
+                "value": "planned"
+              },
+              {
+                "label": "服务中",
+                "value": "running"
+              },
+              {
+                "label": "已完成",
+                "value": "done"
+              },
+              {
+                "label": "需改线",
+                "value": "blocked"
+              }
+            ]
+          }
+        ],
+        "submit": {
+          "kind": "write-row",
+          "tableId": "route-table",
+          "message": "已更新预览排班",
+          "fieldMap": {
+            "field-code": "code",
+            "field-name": "name",
+            "field-region": "region",
+            "field-vehicle": "vehicle",
+            "field-window": "window",
+            "field-books": "books",
+            "field-status": "status"
+          }
+        }
+      }
+    }
+  ],
+  "slots": [
+    {
+      "id": "overview-slot",
+      "label": "概览区",
+      "insertIndex": 0,
+      "placeholder": "可插入项目自己的概览指标"
+    }
+  ],
+  "createdAt": "2026-01-01T00:00:00.000Z",
+  "updatedAt": "2026-01-01T00:00:00.000Z"
+}

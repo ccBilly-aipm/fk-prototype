@@ -1,0 +1,149 @@
+{
+  "nodes": [
+    {
+      "id": "site-app",
+      "kind": "app",
+      "label": "费用管理原型 · Skill 示例",
+      "children": [
+        { "id": "site-act-export", "kind": "block", "label": "顶栏「导出 Excel」", "refId": "act-export" },
+        {
+          "id": "site-nav-overview",
+          "kind": "nav",
+          "label": "费用总览",
+          "refId": "nav-overview",
+          "children": [
+            {
+              "id": "site-page-overview",
+              "kind": "page",
+              "label": "费用总览",
+              "refId": "overview",
+              "children": [
+                { "id": "site-tab-all", "kind": "tab", "label": "全部", "refId": "tab-all" },
+                { "id": "site-tab-pending", "kind": "tab", "label": "待审批", "refId": "tab-pending" },
+                { "id": "site-tab-approved", "kind": "tab", "label": "已通过", "refId": "tab-approved" },
+                { "id": "site-block-ov-table", "kind": "block", "label": "分摊单表格", "refId": "ov-table" },
+                { "id": "site-block-ov-dropdown", "kind": "block", "label": "分摊方式下拉", "refId": "ov-dropdown" },
+                { "id": "site-block-ov-tooltip", "kind": "block", "label": "金额口径悬浮说明", "refId": "ov-tooltip" },
+                { "id": "site-block-ov-excel", "kind": "block", "label": "导出分摊明细按钮", "refId": "ov-excel" },
+                { "id": "site-overlay-ov-drawer", "kind": "overlay", "label": "审批详情抽屉", "refId": "ov-drawer" },
+                { "id": "site-overlay-ov-modal", "kind": "overlay", "label": "批量导入弹窗", "refId": "ov-modal" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "site-nav-approvals",
+          "kind": "nav",
+          "label": "审批中心",
+          "refId": "nav-approvals",
+          "children": [
+            {
+              "id": "site-page-approvals",
+              "kind": "page",
+              "label": "审批处理",
+              "refId": "approvals",
+              "children": [
+                { "id": "site-block-ap-table", "kind": "block", "label": "待审批表格", "refId": "ap-table" },
+                { "id": "site-overlay-ap-detail", "kind": "overlay", "label": "审批详情抽屉", "refId": "ap-detail-missing" }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "interactions": [
+    {
+      "id": "rule-nav-overview",
+      "sourceNodeId": "site-nav-overview",
+      "trigger": "click",
+      "action": "navigate-page",
+      "targetNodeId": "site-page-overview",
+      "payload": { "pageId": "overview" }
+    },
+    {
+      "id": "rule-nav-approvals",
+      "sourceNodeId": "site-nav-approvals",
+      "trigger": "click",
+      "action": "navigate-page",
+      "targetNodeId": "site-page-approvals",
+      "payload": { "pageId": "approvals" }
+    },
+    {
+      "id": "rule-tab-pending",
+      "sourceNodeId": "site-tab-pending",
+      "trigger": "click",
+      "action": "switch-tab",
+      "targetNodeId": "site-tab-pending",
+      "payload": { "pageId": "overview", "tabId": "tab-pending" }
+    },
+    {
+      "id": "rule-tab-approved",
+      "sourceNodeId": "site-tab-approved",
+      "trigger": "click",
+      "action": "switch-tab",
+      "targetNodeId": "site-tab-approved",
+      "payload": { "pageId": "overview", "tabId": "tab-approved" }
+    },
+    {
+      "id": "rule-table-detail",
+      "sourceNodeId": "site-block-ov-table",
+      "trigger": "click",
+      "action": "open-drawer",
+      "targetNodeId": "site-overlay-ov-drawer",
+      "payload": {
+        "pageId": "overview",
+        "drawerBlockId": "ov-drawer",
+        "note": "点击行内「查看详情」从右侧滑出抽屉"
+      }
+    },
+    {
+      "id": "rule-dropdown-import",
+      "sourceNodeId": "site-block-ov-dropdown",
+      "trigger": "change",
+      "action": "open-modal",
+      "targetNodeId": "site-overlay-ov-modal",
+      "payload": {
+        "pageId": "overview",
+        "modalBlockId": "ov-modal",
+        "note": "分摊方式切换为「按组织分摊」时弹出批量导入说明"
+      }
+    },
+    {
+      "id": "rule-amount-tooltip",
+      "sourceNodeId": "site-block-ov-tooltip",
+      "trigger": "hover",
+      "action": "show-tooltip",
+      "targetNodeId": "site-block-ov-tooltip",
+      "payload": {
+        "pageId": "overview",
+        "tooltipBlockId": "ov-tooltip",
+        "note": "悬停展示 11 月分摊金额的口径与汇率说明"
+      }
+    },
+    {
+      "id": "rule-export",
+      "sourceNodeId": "site-act-export",
+      "trigger": "click",
+      "action": "download-excel",
+      "targetNodeId": "site-block-ov-excel",
+      "payload": {
+        "pageId": "overview",
+        "templateAssetPath": "assets/excel/allocation-sample.csv",
+        "fileName": "分摊明细-2026-11.xlsx"
+      }
+    },
+    {
+      "id": "rule-approvals-detail",
+      "sourceNodeId": "site-block-ap-table",
+      "trigger": "click",
+      "action": "open-drawer",
+      "targetNodeId": "site-overlay-ap-detail",
+      "payload": {
+        "pageId": "approvals",
+        "drawerBlockId": "ap-detail-missing",
+        "note": "点击行内「查看审批」查看审批详情（编译时生成占位抽屉）"
+      }
+    }
+  ]
+}

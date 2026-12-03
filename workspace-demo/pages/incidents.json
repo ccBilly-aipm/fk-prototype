@@ -1,0 +1,404 @@
+{
+  "id": "incidents",
+  "title": "异常工单",
+  "breadcrumb": [
+    "资源保障",
+    "异常工单"
+  ],
+  "activeVariantId": "default",
+  "variants": [
+    {
+      "id": "default",
+      "name": "处理队列",
+      "blocks": [
+        {
+          "id": "incidents-heading",
+          "type": "PageHeader",
+          "props": {
+            "title": "异常工单",
+            "breadcrumb": [
+              "资源保障",
+              "异常工单"
+            ],
+            "description": "记录改线、停站和物资异常，推进处理并保留备注。",
+            "actions": [
+              {
+                "id": "new-incident",
+                "label": "登记异常",
+                "variant": "primary",
+                "binding": {
+                  "action": "open-drawer",
+                  "payload": {
+                    "drawerBlockId": "incident-drawer"
+                  }
+                }
+              },
+              {
+                "id": "incident-routes",
+                "label": "查看调度看板",
+                "variant": "default",
+                "binding": {
+                  "action": "navigate-page",
+                  "payload": {
+                    "pageId": "dispatch"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "incident-tabs",
+          "type": "StatusTabs",
+          "props": {
+            "statusKey": "status",
+            "activeTabId": "incident-tabs-all",
+            "tabs": [
+              {
+                "id": "incident-tabs-all",
+                "label": "全部",
+                "statusValue": "*",
+                "count": 4
+              },
+              {
+                "id": "incident-tabs-open",
+                "label": "待受理",
+                "statusValue": "open",
+                "count": 1
+              },
+              {
+                "id": "incident-tabs-working",
+                "label": "处理中",
+                "statusValue": "working",
+                "count": 2
+              },
+              {
+                "id": "incident-tabs-resolved",
+                "label": "已结案",
+                "statusValue": "resolved",
+                "count": 1
+              }
+            ]
+          }
+        },
+        {
+          "id": "incident-filter",
+          "type": "FilterBar",
+          "props": {
+            "showQuery": true,
+            "showReset": true,
+            "items": [
+              {
+                "id": "keyword",
+                "label": "关键字",
+                "controlType": "input",
+                "placeholder": "搜索工单或处理备注"
+              },
+              {
+                "id": "region",
+                "label": "片区",
+                "controlType": "select",
+                "columnKey": "region",
+                "options": [
+                  {
+                    "label": "全部片区",
+                    "value": ""
+                  },
+                  {
+                    "label": "河岸片区",
+                    "value": "river"
+                  },
+                  {
+                    "label": "松丘片区",
+                    "value": "hill"
+                  },
+                  {
+                    "label": "西湾片区",
+                    "value": "bay"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "incident-table",
+          "type": "DataTable",
+          "props": {
+            "columns": [
+              {
+                "id": "col-code",
+                "key": "code",
+                "title": "工单编号",
+                "type": "text",
+                "width": 100
+              },
+              {
+                "id": "col-name",
+                "key": "name",
+                "title": "异常事项",
+                "type": "text",
+                "width": 200
+              },
+              {
+                "id": "col-region",
+                "key": "region",
+                "title": "片区",
+                "type": "text",
+                "width": 110
+              },
+              {
+                "id": "col-level",
+                "key": "level",
+                "title": "优先级",
+                "type": "text",
+                "width": 90
+              },
+              {
+                "id": "col-note",
+                "key": "note",
+                "title": "处理备注",
+                "type": "text",
+                "width": 240
+              },
+              {
+                "id": "col-status",
+                "key": "status",
+                "title": "状态",
+                "type": "status",
+                "width": 100,
+                "statusMap": [
+                  {
+                    "value": "open",
+                    "label": "待受理",
+                    "tone": "danger"
+                  },
+                  {
+                    "value": "working",
+                    "label": "处理中",
+                    "tone": "warning"
+                  },
+                  {
+                    "value": "resolved",
+                    "label": "已结案",
+                    "tone": "success"
+                  }
+                ]
+              },
+              {
+                "id": "col-actions",
+                "key": "actions",
+                "title": "操作",
+                "type": "action",
+                "width": 105,
+                "actions": [
+                  {
+                    "id": "review-incident",
+                    "label": "更新处理",
+                    "variant": "default",
+                    "binding": {
+                      "action": "open-drawer",
+                      "payload": {
+                        "drawerBlockId": "incident-drawer"
+                      }
+                    }
+                  }
+                ]
+              }
+            ],
+            "rows": [
+              {
+                "id": "incident-table-r1",
+                "cells": {
+                  "code": "IN-031",
+                  "name": "渡口站车辆无法进场",
+                  "region": "河岸片区",
+                  "level": "高",
+                  "note": "等待替代站点确认",
+                  "status": "open"
+                }
+              },
+              {
+                "id": "incident-table-r2",
+                "cells": {
+                  "code": "IN-032",
+                  "name": "造纸坊站临时检修",
+                  "region": "西湾片区",
+                  "level": "高",
+                  "note": "核对潮汐站接待上限",
+                  "status": "working"
+                }
+              },
+              {
+                "id": "incident-table-r3",
+                "cells": {
+                  "code": "IN-033",
+                  "name": "松丘批次补货不足",
+                  "region": "松丘片区",
+                  "level": "普通",
+                  "note": "结案记录已保存",
+                  "status": "resolved"
+                }
+              },
+              {
+                "id": "incident-table-r4",
+                "cells": {
+                  "code": "IN-034",
+                  "name": "阅读活动物资迟到",
+                  "region": "松丘片区",
+                  "level": "普通",
+                  "note": "改由书车 03 带队配送",
+                  "status": "working"
+                }
+              }
+            ],
+            "selectable": true,
+            "showPagination": true,
+            "total": 4,
+            "pageSize": 6,
+            "emptyText": "没有符合当前条件的记录"
+          }
+        },
+        {
+          "id": "incident-drawer",
+          "type": "modal-drawer",
+          "props": {
+            "mode": "drawer",
+            "triggerLabel": "编辑异常记录",
+            "title": "填写异常处理",
+            "description": "可登记新异常，或从表格调整已有记录。",
+            "width": 520,
+            "fields": [
+              {
+                "id": "field-code",
+                "label": "工单编号",
+                "controlType": "input",
+                "required": true,
+                "placeholder": "如 IN-035"
+              },
+              {
+                "id": "field-name",
+                "label": "异常事项",
+                "controlType": "input",
+                "required": true
+              },
+              {
+                "id": "field-region",
+                "label": "片区",
+                "controlType": "select",
+                "required": true,
+                "options": [
+                  {
+                    "label": "河岸片区",
+                    "value": "河岸片区"
+                  },
+                  {
+                    "label": "松丘片区",
+                    "value": "松丘片区"
+                  },
+                  {
+                    "label": "西湾片区",
+                    "value": "西湾片区"
+                  }
+                ]
+              },
+              {
+                "id": "field-level",
+                "label": "优先级",
+                "controlType": "radioCards",
+                "required": true,
+                "value": "普通",
+                "options": [
+                  {
+                    "label": "高",
+                    "value": "高"
+                  },
+                  {
+                    "label": "普通",
+                    "value": "普通"
+                  }
+                ]
+              },
+              {
+                "id": "field-note",
+                "label": "处理备注",
+                "controlType": "textarea",
+                "required": true
+              },
+              {
+                "id": "field-status",
+                "label": "处理状态",
+                "controlType": "select",
+                "required": true,
+                "value": "open",
+                "options": [
+                  {
+                    "label": "待受理",
+                    "value": "open"
+                  },
+                  {
+                    "label": "处理中",
+                    "value": "working"
+                  },
+                  {
+                    "label": "已结案",
+                    "value": "resolved"
+                  }
+                ]
+              }
+            ],
+            "submit": {
+              "kind": "write-row",
+              "tableId": "incident-table",
+              "message": "已更新预览工单",
+              "fieldMap": {
+                "field-code": "code",
+                "field-name": "name",
+                "field-region": "region",
+                "field-level": "level",
+                "field-note": "note",
+                "field-status": "status"
+              }
+            }
+          }
+        },
+        {
+          "id": "incident-checklist",
+          "type": "FormSection",
+          "props": {
+            "title": "交接检查",
+            "columns": 2,
+            "fields": [
+              {
+                "id": "field-check",
+                "label": "复核状态",
+                "controlType": "select",
+                "required": true,
+                "value": "待核对",
+                "options": [
+                  {
+                    "label": "待核对",
+                    "value": "待核对"
+                  },
+                  {
+                    "label": "已核对",
+                    "value": "已核对"
+                  }
+                ]
+              },
+              {
+                "id": "field-handoff",
+                "label": "下一班跟进项",
+                "controlType": "textarea",
+                "required": true,
+                "span": 2,
+                "placeholder": "记录需要下一班确认的事项"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "updatedAt": "2026-01-01T00:00:00.000Z"
+}

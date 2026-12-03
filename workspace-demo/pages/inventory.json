@@ -1,0 +1,341 @@
+{
+  "id": "inventory",
+  "title": "图书与补货",
+  "breadcrumb": [
+    "资源保障",
+    "图书与补货"
+  ],
+  "activeVariantId": "default",
+  "variants": [
+    {
+      "id": "default",
+      "name": "补货台账",
+      "blocks": [
+        {
+          "id": "inventory-heading",
+          "type": "PageHeader",
+          "props": {
+            "title": "图书与补货",
+            "breadcrumb": [
+              "资源保障",
+              "图书与补货"
+            ],
+            "description": "按片区核对可借册数、补货缺口和盘点状态。",
+            "actions": []
+          }
+        },
+        {
+          "id": "inventory-kpis",
+          "type": "KpiGroup",
+          "props": {
+            "columns": 3,
+            "items": [
+              {
+                "id": "inventory-kpis-1",
+                "label": "可用库存",
+                "value": "598",
+                "unit": "册",
+                "delta": "6 个示例批次",
+                "deltaTone": "info",
+                "tone": "info"
+              },
+              {
+                "id": "inventory-kpis-2",
+                "label": "待补货",
+                "value": "2",
+                "unit": "批",
+                "delta": "河岸绘本、松丘童话",
+                "deltaTone": "warning",
+                "tone": "warning"
+              },
+              {
+                "id": "inventory-kpis-3",
+                "label": "清点中",
+                "value": "1",
+                "unit": "批",
+                "delta": "西湾科普",
+                "deltaTone": "default",
+                "tone": "default"
+              }
+            ]
+          }
+        },
+        {
+          "id": "inventory-tabs",
+          "type": "StatusTabs",
+          "props": {
+            "statusKey": "status",
+            "activeTabId": "inventory-tabs-all",
+            "tabs": [
+              {
+                "id": "inventory-tabs-all",
+                "label": "全部",
+                "statusValue": "*",
+                "count": 6
+              },
+              {
+                "id": "inventory-tabs-enough",
+                "label": "充足",
+                "statusValue": "enough",
+                "count": 3
+              },
+              {
+                "id": "inventory-tabs-low",
+                "label": "待补货",
+                "statusValue": "low",
+                "count": 2
+              },
+              {
+                "id": "inventory-tabs-hold",
+                "label": "待清点",
+                "statusValue": "hold",
+                "count": 1
+              }
+            ]
+          }
+        },
+        {
+          "id": "inventory-filter",
+          "type": "FilterBar",
+          "props": {
+            "showQuery": true,
+            "showReset": true,
+            "items": [
+              {
+                "id": "keyword",
+                "label": "关键字",
+                "controlType": "input",
+                "placeholder": "搜索图书批次或主题"
+              },
+              {
+                "id": "region",
+                "label": "片区",
+                "controlType": "select",
+                "columnKey": "region",
+                "options": [
+                  {
+                    "label": "全部片区",
+                    "value": ""
+                  },
+                  {
+                    "label": "河岸片区",
+                    "value": "river"
+                  },
+                  {
+                    "label": "松丘片区",
+                    "value": "hill"
+                  },
+                  {
+                    "label": "西湾片区",
+                    "value": "bay"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "inventory-table",
+          "type": "DataTable",
+          "props": {
+            "columns": [
+              {
+                "id": "col-name",
+                "key": "name",
+                "title": "图书批次",
+                "type": "text",
+                "width": 175
+              },
+              {
+                "id": "col-region",
+                "key": "region",
+                "title": "片区",
+                "type": "text",
+                "width": 110
+              },
+              {
+                "id": "col-category",
+                "key": "category",
+                "title": "主题",
+                "type": "text",
+                "width": 130
+              },
+              {
+                "id": "col-stock",
+                "key": "stock",
+                "title": "可用库存",
+                "type": "number",
+                "width": 110
+              },
+              {
+                "id": "col-target",
+                "key": "target",
+                "title": "补货目标",
+                "type": "number",
+                "width": 110
+              },
+              {
+                "id": "col-status",
+                "key": "status",
+                "title": "状态",
+                "type": "status",
+                "width": 100,
+                "statusMap": [
+                  {
+                    "value": "enough",
+                    "label": "充足",
+                    "tone": "success"
+                  },
+                  {
+                    "value": "low",
+                    "label": "待补货",
+                    "tone": "warning"
+                  },
+                  {
+                    "value": "hold",
+                    "label": "待清点",
+                    "tone": "info"
+                  }
+                ]
+              }
+            ],
+            "rows": [
+              {
+                "id": "inventory-table-r1",
+                "cells": {
+                  "name": "BK-R11 · 河岸绘本",
+                  "region": "河岸片区",
+                  "category": "图画书",
+                  "stock": 82,
+                  "target": 120,
+                  "status": "low"
+                }
+              },
+              {
+                "id": "inventory-table-r2",
+                "cells": {
+                  "name": "BK-R18 · 自然观察",
+                  "region": "河岸片区",
+                  "category": "科普",
+                  "stock": 136,
+                  "target": 100,
+                  "status": "enough"
+                }
+              },
+              {
+                "id": "inventory-table-r3",
+                "cells": {
+                  "name": "BK-H20 · 动物故事",
+                  "region": "松丘片区",
+                  "category": "童话",
+                  "stock": 46,
+                  "target": 100,
+                  "status": "low"
+                }
+              },
+              {
+                "id": "inventory-table-r4",
+                "cells": {
+                  "name": "BK-H21 · 乡土手作",
+                  "region": "松丘片区",
+                  "category": "手工",
+                  "stock": 116,
+                  "target": 80,
+                  "status": "enough"
+                }
+              },
+              {
+                "id": "inventory-table-r5",
+                "cells": {
+                  "name": "BK-B15 · 海洋图鉴",
+                  "region": "西湾片区",
+                  "category": "科普",
+                  "stock": 76,
+                  "target": 100,
+                  "status": "hold"
+                }
+              },
+              {
+                "id": "inventory-table-r6",
+                "cells": {
+                  "name": "BK-B24 · 周末读写",
+                  "region": "西湾片区",
+                  "category": "阅读训练",
+                  "stock": 142,
+                  "target": 90,
+                  "status": "enough"
+                }
+              }
+            ],
+            "selectable": true,
+            "showPagination": true,
+            "total": 6,
+            "pageSize": 6,
+            "emptyText": "没有符合当前条件的记录"
+          }
+        },
+        {
+          "id": "inventory-export",
+          "type": "excel-action",
+          "props": {
+            "buttonText": "下载表格样例",
+            "fileName": "inventory-sample.csv",
+            "columns": [
+              {
+                "key": "name",
+                "title": "图书批次"
+              },
+              {
+                "key": "region",
+                "title": "片区"
+              },
+              {
+                "key": "category",
+                "title": "主题"
+              },
+              {
+                "key": "stock",
+                "title": "可用库存"
+              },
+              {
+                "key": "target",
+                "title": "补货目标"
+              },
+              {
+                "key": "status",
+                "title": "状态"
+              }
+            ],
+            "sampleRows": [
+              {
+                "name": "BK-R11 · 河岸绘本",
+                "region": "河岸片区",
+                "category": "图画书",
+                "stock": 82,
+                "target": 120,
+                "status": "low"
+              },
+              {
+                "name": "BK-R18 · 自然观察",
+                "region": "河岸片区",
+                "category": "科普",
+                "stock": 136,
+                "target": 100,
+                "status": "enough"
+              },
+              {
+                "name": "BK-H20 · 动物故事",
+                "region": "松丘片区",
+                "category": "童话",
+                "stock": 46,
+                "target": 100,
+                "status": "low"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "updatedAt": "2026-01-01T00:00:00.000Z"
+}

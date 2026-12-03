@@ -1,0 +1,26 @@
+{
+  "name": "@fk/shared",
+  "version": "0.1.0",
+  "private": true,
+  "description": "fk-prototype 共享契约：数据模型、8 种积木 props 类型、REST/WS 协议、默认值与树工具",
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  }
+}

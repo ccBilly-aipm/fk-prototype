@@ -1,0 +1,28 @@
+{
+  "name": "fk-prototype",
+  "version": "0.1.0",
+  "private": true,
+  "description": "HTML 原型画布工作台：本地优先、积木式编辑、多方案对比、人机共改热刷新",
+  "type": "module",
+  "workspaces": [
+    "packages/shared",
+    "packages/server",
+    "packages/web"
+  ],
+  "scripts": {
+    "dev": "npm run build -w packages/shared && concurrently -k -n server,web -c blue,green \"npm run dev -w packages/server\" \"npm run dev -w packages/web\"",
+    "start": "node packages/server/dist/index.js",
+    "launch": "node scripts/launcher.mjs start",
+    "stop": "node scripts/launcher.mjs stop",
+    "reverse": "tsx packages/server/src/reverse/cli.ts",
+    "build": "npm run build -w packages/shared && npm run build -w packages/server && npm run build -w packages/web",
+    "test": "npm run build -w packages/shared && npm run test --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "concurrently": "^10.1.0",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
