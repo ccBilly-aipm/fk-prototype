@@ -17,6 +17,9 @@ import { useEditorStore } from './editorStore';
 export const EXPLORATION_BLOCK_LABELS: Record<BlockType, string> = {
   PageHeader: '页面标题',
   KpiGroup: '指标卡',
+  Chart: '图表',
+  ActionBar: '操作按钮组',
+  Notice: '提示与空态',
   StatusTabs: '状态页签',
   FilterBar: '筛选栏',
   DataTable: '数据表格',

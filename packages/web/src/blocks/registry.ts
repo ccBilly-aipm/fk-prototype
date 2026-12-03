@@ -1,16 +1,19 @@
 import type { ComponentType } from 'react';
 import {
+  ChartNoAxesCombined,
   CodeXml,
   Funnel,
   LayoutDashboard,
   LayoutGrid,
   ListFilter,
+  MessageSquareText,
+  MousePointer2,
   PanelTop,
   Table2,
   TextCursorInput,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
-import { BLOCK_TYPES } from '@fk/shared';
+import { BLOCK_TYPES, DEFAULT_BLOCK_PROPS } from '@fk/shared';
 import type { BlockPropsMap, BlockType } from '@fk/shared';
 import type { BlockComponentProps } from './types';
 import { PageHeaderBlock } from './PageHeaderBlock';
@@ -22,6 +25,7 @@ import { FormSectionBlock } from './FormSectionBlock';
 import { GridContainerRenderer } from './GridContainerRenderer';
 import { FreeHtmlBlock } from './FreeHtmlBlock';
 import { ENHANCED_BLOCK_DEFINITIONS } from './enhanced';
+import { ActionBarBlock, ChartBlock, NoticeBlock } from './BasicBlocks';
 
 export const BLOCK_CATEGORIES = ['页面结构', '数据展示', '数据筛选', '表单', '布局', '自由内容'] as const;
 export type BlockCategory = (typeof BLOCK_CATEGORIES)[number];
@@ -35,6 +39,9 @@ export const BLOCK_ICON_NAMES = [
   'TextCursorInput',
   'LayoutGrid',
   'CodeXml',
+  'ChartNoAxesCombined',
+  'MousePointer2',
+  'MessageSquareText',
 ] as const;
 export type BlockIconName = (typeof BLOCK_ICON_NAMES)[number];
 
@@ -47,6 +54,9 @@ export const BLOCK_ICONS: Record<BlockIconName, LucideIcon> = {
   TextCursorInput,
   LayoutGrid,
   CodeXml,
+  ChartNoAxesCombined,
+  MousePointer2,
+  MessageSquareText,
 };
 
 export interface BlockMeta<T extends BlockType> {
@@ -60,6 +70,19 @@ export interface BlockMeta<T extends BlockType> {
 }
 
 export const BLOCK_REGISTRY = {
+  Chart: {
+    type: 'Chart', label: '图表', category: '数据展示', iconName: 'ChartNoAxesCombined',
+    description: '柱状图对比分类，折线图观察趋势', defaultProps: DEFAULT_BLOCK_PROPS.Chart, renderer: ChartBlock,
+  },
+  ActionBar: {
+    type: 'ActionBar', label: '操作按钮组', category: '页面结构', iconName: 'MousePointer2',
+    description: '主按钮、普通按钮与危险按钮，支持配置点击动作',
+    defaultProps: DEFAULT_BLOCK_PROPS.ActionBar, renderer: ActionBarBlock,
+  },
+  Notice: {
+    type: 'Notice', label: '提示与空态', category: '页面结构', iconName: 'MessageSquareText',
+    description: '信息、成功、警告、错误与无数据占位', defaultProps: DEFAULT_BLOCK_PROPS.Notice, renderer: NoticeBlock,
+  },
   PageHeader: {
     type: 'PageHeader',
     label: '页面标题',

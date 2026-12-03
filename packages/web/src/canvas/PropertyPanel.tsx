@@ -5,6 +5,7 @@ import type {
   BlockPropsMap,
   BlockType,
   CellValue,
+  ChartPoint,
   ColumnType,
   ControlType,
   DataColumn,
@@ -310,6 +311,82 @@ function ActionsEditor({
         </ListRow>
       ))}
       {actions.length === 0 && <EmptyHint>暂无操作按钮</EmptyHint>}
+    </Section>
+  );
+}
+
+function ActionBarEditor({ block }: { block: BlockOf<'ActionBar'> }) {
+  const update = useEditorStore((state) => state.updateBlockProps);
+  const editActions = (updater: (items: ActionItem[]) => ActionItem[]) => {
+    const fresh = freshProps(block, 'ActionBar');
+    if (fresh) update(block.id, { actions: updater(fresh.actions) });
+  };
+
+  return (
+    <ActionsEditor
+      actions={block.props.actions}
+      onAdd={() => editActions((items) => [...items, { id: createId('action'), label: '新按钮' }])}
+      onRemove={(id) => editActions((items) => items.filter((item) => item.id !== id))}
+      onUpdate={(id, patch) => editActions((items) => items.map((item) => (item.id === id ? { ...item, ...patch } : item)))}
+    />
+  );
+}
+
+function ChartEditor({ block }: { block: BlockOf<'Chart'> }) {
+  const update = useEditorStore((state) => state.updateBlockProps);
+  const { kind, title, unit, points } = block.props;
+  const editPoints = (updater: (items: ChartPoint[]) => ChartPoint[]) => {
+    const fresh = freshProps(block, 'Chart');
+    if (fresh) update(block.id, { points: updater(fresh.points) });
+  };
+  const editPoint = (id: string, patch: Partial<ChartPoint>) =>
+    editPoints((items) => items.map((point) => point.id === id ? { ...point, ...patch } : point));
+
+  return (
+    <>
+      <Section title="图表设置">
+        <Field label="类型">
+          <select aria-label="图表类型" className={`${SELECT} w-full`} value={kind}
+            onChange={(event) => update(block.id, { kind: event.target.value })}>
+            <option value="bar">柱状图</option><option value="line">折线图</option>
+          </select>
+        </Field>
+        <Field label="标题"><CommitInput value={title} placeholder="图表标题" className="w-full" onCommit={(value) => update(block.id, { title: value })} /></Field>
+        <Field label="单位"><CommitInput value={unit ?? ''} placeholder="可选" className="w-full" onCommit={(value) => update(block.id, { unit: value })} /></Field>
+      </Section>
+      <Section title={`数据点（${points.length}）`} extra={<AddButton label="加数据点" onClick={() =>
+        editPoints((items) => [...items, { id: createId('point'), label: `数据 ${items.length + 1}`, value: 0 }])} />}>
+        {points.map(({ id, label, value }) => (
+          <ListRow key={id} onRemove={() => editPoints((items) => items.filter((point) => point.id !== id))}>
+            <div className="grid grid-cols-2 gap-1">
+              <CommitInput value={label} placeholder="数据标签" className="min-w-0" onCommit={(text) => editPoint(id, { label: text })} />
+              <CommitInput value={String(value)} placeholder="数值" className="min-w-0" onCommit={(text) => {
+                const next = toNumber(text);
+                if (next !== undefined && Number.isFinite(next)) editPoint(id, { value: next });
+              }} />
+            </div>
+          </ListRow>
+        ))}
+        {points.length === 0 && <EmptyHint>暂无数据点</EmptyHint>}
+      </Section>
+    </>
+  );
+}
+
+function NoticeEditor({ block }: { block: BlockOf<'Notice'> }) {
+  const update = useEditorStore((state) => state.updateBlockProps);
+  const { kind, title, description } = block.props;
+  return (
+    <Section title="提示内容">
+      <Field label="类型">
+        <select aria-label="提示类型" className={`${SELECT} w-full`} value={kind}
+          onChange={(event) => update(block.id, { kind: event.target.value })}>
+          <option value="info">信息</option><option value="success">成功</option><option value="warning">警告</option>
+          <option value="danger">错误</option><option value="empty">空态</option>
+        </select>
+      </Field>
+      <Field label="标题"><CommitInput value={title} placeholder="提示标题" className="w-full" onCommit={(value) => update(block.id, { title: value })} /></Field>
+      <Field label="说明"><CommitTextarea value={description ?? ''} rows={2} onCommit={(value) => update(block.id, { description: value })} /></Field>
     </Section>
   );
 }
@@ -981,6 +1058,9 @@ function BlockPropsEditor({ block }: { block: BlockNode }) {
       <GenericMetaSection block={block} />
       {block.type === 'PageHeader' && <PageHeaderEditor block={block} />}
       {block.type === 'KpiGroup' && <KpiGroupEditor block={block} />}
+      {block.type === 'Chart' && <ChartEditor block={block} />}
+      {block.type === 'ActionBar' && <ActionBarEditor block={block} />}
+      {block.type === 'Notice' && <NoticeEditor block={block} />}
       {block.type === 'StatusTabs' && <StatusTabsEditor block={block} />}
       {block.type === 'FilterBar' && <FilterBarEditor block={block} />}
       {block.type === 'DataTable' && <DataTableEditor block={block} />}

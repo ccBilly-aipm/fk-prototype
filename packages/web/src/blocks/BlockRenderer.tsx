@@ -13,6 +13,7 @@ import { DropdownSelectBlock } from './enhanced/DropdownSelectBlock';
 import { ExcelActionBlock } from './enhanced/ExcelActionBlock';
 import { ModalDrawerBlock } from './enhanced/ModalDrawerBlock';
 import { TooltipFieldBlock } from './enhanced/TooltipFieldBlock';
+import { ActionBarBlock, ChartBlock, NoticeBlock } from './BasicBlocks';
 
 export interface BlockRendererProps {
   block: BlockNode;
@@ -38,6 +39,12 @@ function BlockBody(props: BlockRendererProps) {
       return <PageHeaderBlock {...common} block={block} onUpdateProps={props.onUpdateProps} />;
     case 'KpiGroup':
       return <KpiGroupBlock {...common} block={block} onUpdateProps={props.onUpdateProps} />;
+    case 'Chart':
+      return <ChartBlock {...common} block={block} onUpdateProps={props.onUpdateProps} />;
+    case 'ActionBar':
+      return <ActionBarBlock {...common} block={block} onUpdateProps={props.onUpdateProps} />;
+    case 'Notice':
+      return <NoticeBlock {...common} block={block} onUpdateProps={props.onUpdateProps} />;
     case 'StatusTabs':
       return <StatusTabsBlock {...common} block={block} onUpdateProps={props.onUpdateProps} />;
     case 'FilterBar':

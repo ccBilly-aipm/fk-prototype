@@ -1,11 +1,11 @@
 ---
 name: fk-prototype-html
-description: 读取并按自然语言修改 fk-prototype 工作区（project.json、app-shell.json、site-tree.json、pages/*.json），校验引用完整性后一键编译单文件可交互高保真原型 HTML（固定顶栏、可折叠侧边栏切页、Tab 状态过滤、筛选、分页、Modal/Drawer、Dropdown 级联、Tooltip、Excel 下载 CSV）。用户要生成原型 HTML、改页面结构或交互、加 Tab/弹窗/抽屉/下拉/悬浮窗/Excel 导出，或排查「点击没反应 / Tab 不过滤 / 弹窗不出现 / Excel 下载为空」时使用。
+description: 把产品需求变成 fk-prototype 工作区里的可点击原型。用于复用原生积木搭页面、修改现有流程、为同一想法写多套候选模块、校验工作区或导出离线 HTML。
 ---
 
 # fk-prototype-html
 
-把「文件是唯一事实源」的原型工作区编译成零外部依赖、可双击打开的单文件 HTML；也用于按自然语言定位并修改工作区 JSON。
+直接编辑工作台正在读取的文件，让产品经理能在界面里看到、点击和比较结果。工作台监听文件变化并自动刷新。需要分享时，可以另行导出可双击打开的单文件 HTML。
 
 ## 何时使用
 
@@ -33,6 +33,7 @@ skills/fk-prototype-html/
 
 ```bash
 node scripts/validate-project.mjs <workspace> [--strict] [--json]
+node scripts/validate-project.mjs <workspace> --exploration <batch-id>
 node scripts/build-prototype-html.mjs <workspace> [-o out.html] [--variant <id>] [--strict] [--json]
 node scripts/smoke-test.mjs
 ```
@@ -54,7 +55,23 @@ node scripts/smoke-test.mjs
 
 字段的权威定义见 `packages/shared/src/schema.ts`；本 Skill 的 `schema-guide.md` 是精简速查。
 
-## 标准工作流
+## 从想法到可点的原型
+
+1. 确定这次要验证的角色、任务和完成动作。需求有多种合理解法时，先提取共同业务样例，再进入「方案探索」。需求已经明确时，直接搭一条从入口到完成反馈的最短路径。
+2. 找实际工作区。工作台已打开时，从当前服务的 `/api/health` 读取 `workspaceDir`。用户给出工作区路径时以该路径为准。新原型可从 `workspace-demo` 的独立副本开始，用 `WORKSPACE_DIR` 启动服务。
+3. 查 [积木字段与 JSON](schema-guide.md#5-原生积木)。数值总览用 `KpiGroup`，分类对比或趋势用 `Chart`，列表用 `StatusTabs` / `FilterBar` / `DataTable`，查看与提交用 `modal-drawer` / `FormSection`。页面中部、底部或空态旁边的动作复用 `ActionBar`，业务说明、异常和空态用 `Notice`。跨页面共享的组合可以从工作区 `templates/` 找，再用新 id 插入。
+4. 写真实业务文案和可区分的示例数据。按钮绑定页面、弹层、提示或下载，并走一遍会改变评审结论的分支。有专属视觉且现有积木无法表达时，才用 `FreeHtmlBlock`。
+5. 校验后交付当前预览地址、页面入口和最短点击路线。明确说明做了哪类验证。需要评审附件时运行离线导出，并在导出文件里实点关键动作。
+
+## 方案探索
+
+在「方案探索」新建空批次后，可以复制当前批次指令。按指令中的健康接口确定工作区，再读 `explorations/<batch-id>.json` 和目标页面。沿用该文件的 `id`、`targetPageId`、`createdAt` 和 `variantId`，填入各方案的 `label`、`summary` 和 `blocks`。
+
+- 每套方案回答同一个产品问题。沿用同一组样例数据，改变信息优先级、入口或关键步骤。`summary` 写清优化了哪种任务和对应取舍。
+- `blocks` 中的每个顶层积木对应画廊里一个可勾选模块。需要一起合入的按钮、目标弹层等放进同一个 `GridContainer`。批次内的积木 id 用方案前缀区分。
+- 写入批次 JSON 后运行 `validate-project.mjs <workspace> --exploration <batch-id>`，检查画廊已出现候选。由用户跨方案勾选模块，再用拼装篮合入。合入后检查画布和完整预览中的绑定。
+
+## 文件编辑与离线交付
 
 ### 生成原型
 
@@ -70,7 +87,7 @@ node scripts/smoke-test.mjs
 1. **定位**：用 id 检索 JSON，而不是猜文件。先 `grep` 页面标题 / 积木 id / 交互 id。
 2. **改文件**：只改工作区内 JSON；页面内容改 `pages/*.json`，壳层改 `app-shell.json`，交互与组织关系改 `site-tree.json`。
 3. **保 id**：除用户明确要求改名，保持既有 `id` 稳定；新增 id 必须全局唯一（页面内积木 id 唯一，site-tree 节点 id 全树唯一）。
-4. **校验 → 编译 → 汇报**：每次修改后必须重跑两步脚本，并说明改了哪些文件、影响了哪些交互。
+4. **验证**：运行校验脚本并打开工作台确认热刷新。需要单文件时再编译和打开 HTML。
 
 常用改法：
 
@@ -82,6 +99,7 @@ node scripts/smoke-test.mjs
 | 加 Tab 过滤 | `StatusTabs.props.tabs[]`，Tab id 后缀与 statusMap 值对齐（见下） |
 | 加弹窗 / 抽屉 | 页面加 `modal-drawer` 积木，`site-tree.interactions` 加 `open-modal` / `open-drawer` 规则 |
 | 加下拉 / 悬浮说明 | 页面加 `dropdown-select` / `tooltip-field` 积木，规则按需绑定 |
+| 加图表、按钮组和业务提示 | 页面加 `Chart` / `ActionBar` / `Notice` 积木，在 `actions[].binding` 中设置独立按钮动作 |
 | 加 Excel 导出 | 页面加 `excel-action` 积木，或 `site-tree` 加 `download-excel` 规则并配置 `templateAssetPath` |
 | 调整两栏布局 | 用 `GridContainer` 包住子积木，`props.layout` 为 `two-col` / `three-col` / `left-wide` / `right-wide` |
 
@@ -115,6 +133,7 @@ node scripts/smoke-test.mjs
 | `open-modal` / `open-drawer` | 源节点 `refId` = 触发积木 id（表格操作列按 `note` 中「」引用的按钮文案匹配） | `pageId`、`modalBlockId` / `drawerBlockId` | 打开对应覆盖层 |
 | `show-tooltip` | 源节点 `refId` = `tooltip-field` 积木 id | `tooltipBlockId` | 悬停 / 点击显示说明 |
 | `download-excel` | 源节点 `refId` = 顶栏 action id / `actionId` / 页头 action id | `fileName`、`templateAssetPath` | 点击下载 CSV |
+| `show-toast` | 源节点 `refId` = 按钮 id | `message` | 显示点击提示 |
 
 注意：
 
@@ -162,9 +181,9 @@ node scripts/smoke-test.mjs
 
 ## 约束
 
-- 只在工作区 JSON 与本 Skill 目录内改动，**不要修改 `packages/`**。
+- 搭业务原型时，把改动放在用户指定的工作区文件里。
 - 所有脚本保持 Node ESM、零外部依赖；产物不得引用 CDN 或本地外链。
 - 不为了让校验通过而删除用户内容；warning 可以保留，但必须在汇报中列出。
-- 每次交付前必须实际运行 `validate-project.mjs` 与 `build-prototype-html.mjs`；改动渲染器或运行时后还要运行 `smoke-test.mjs`。
+- 交付离线 HTML 前运行校验与编译。改动渲染器或运行时后还要运行 `smoke-test.mjs`。
 
 更细的字段表、状态过滤规则与最小完整示例见 `schema-guide.md`。

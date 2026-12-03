@@ -1,6 +1,9 @@
 export const BLOCK_TYPES = [
   'PageHeader',
   'KpiGroup',
+  'Chart',
+  'ActionBar',
+  'Notice',
   'StatusTabs',
   'FilterBar',
   'DataTable',
@@ -47,6 +50,32 @@ export interface KpiItem {
 export interface KpiGroupProps {
   columns: 2 | 3 | 4 | 5 | 6;
   items: KpiItem[];
+}
+
+export const CHART_KINDS = ['bar', 'line'] as const;
+export const NOTICE_KINDS = ['info', 'success', 'warning', 'danger', 'empty'] as const;
+
+export interface ChartPoint {
+  id: string;
+  label: string;
+  value: number;
+}
+
+export interface ChartProps {
+  kind: (typeof CHART_KINDS)[number];
+  title: string;
+  unit?: string;
+  points: ChartPoint[];
+}
+
+export interface ActionBarProps {
+  actions: ActionItem[];
+}
+
+export interface NoticeProps {
+  kind: (typeof NOTICE_KINDS)[number];
+  title: string;
+  description?: string;
 }
 
 export interface StatusTab {
@@ -209,6 +238,9 @@ export interface ExcelActionProps {
 export interface BlockPropsMap {
   PageHeader: PageHeaderProps;
   KpiGroup: KpiGroupProps;
+  Chart: ChartProps;
+  ActionBar: ActionBarProps;
+  Notice: NoticeProps;
   StatusTabs: StatusTabsProps;
   FilterBar: FilterBarProps;
   DataTable: DataTableProps;

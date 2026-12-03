@@ -1,4 +1,3 @@
-import { BLOCK_TYPES } from '@fk/shared';
 import { mkdtemp, mkdir, rm, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
@@ -18,7 +17,7 @@ async function file(name: string, content: string) {
   return absolute;
 }
 
-it('classifies twelve block types and retains tab, table and drawer details', () => {
+it('recognizes the HTML fixture modules and retains tab, table and drawer details', () => {
   const capture = analyzeHtml(`
     <header data-brand>CRM</header><nav><ul><li>销售<ul><li><a href="/orders">订单</a></li></ul></li></ul></nav>
     <main><h1>订单</h1><div data-kpi><dt>订单数</dt></div>
@@ -29,7 +28,10 @@ it('classifies twelve block types and retains tab, table and drawer details', ()
     <button aria-controls="edit">编辑</button><dialog id="edit" data-drawer aria-label="编辑订单">
       <form><label>负责人<select name="owner"></select></label></form></dialog>
     <span title="筛选说明">帮助</span><a href="/export.xlsx" download>Excel</a></main>`, '/');
-  expect(new Set(capture.modules.map((block) => block.type))).toEqual(new Set(BLOCK_TYPES));
+  expect(new Set(capture.modules.map((block) => block.type))).toEqual(new Set([
+    'PageHeader', 'KpiGroup', 'StatusTabs', 'FilterBar', 'GridContainer', 'FreeHtmlBlock',
+    'DataTable', 'modal-drawer', 'FormSection', 'dropdown-select', 'tooltip-field', 'excel-action',
+  ]));
   expect(capture.navigation[0]).toMatchObject({ label: '销售', children: [{ href: '/orders' }] });
   expect(capture.modules).toContainEqual(expect.objectContaining({ type: 'DataTable', summary: '客户、状态' }));
   expect(capture.controls).toContainEqual(expect.objectContaining({ label: '编辑', intent: 'update', target: 'edit', probe: true }));

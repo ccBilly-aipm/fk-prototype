@@ -213,7 +213,7 @@ async function planImport(storage: WorkspaceStorage, request: ReverseImportReque
   for (const [index, { doc }] of pages.entries()) {
     for (const variant of doc.variants) {
       walkBlocks(variant.blocks, (block) => {
-        if (block.type !== 'PageHeader' && block.type !== 'StatusTabs') return;
+        if (block.type !== 'PageHeader' && block.type !== 'StatusTabs' && block.type !== 'ActionBar') return;
         for (const item of block.props.actions ?? []) {
           const payload = item.binding?.payload;
           if (!payload) continue;

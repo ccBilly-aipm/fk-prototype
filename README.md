@@ -53,6 +53,8 @@ $env:WORKSPACE_DIR = ".\my-workspace"
 npm start
 ```
 
+打开示例中的「图书与补货」，可以看到柱状图、库存警告和操作按钮组。「方案探索」的调度首屏候选里有折线图。三类积木都可以在左侧搜索并添加，也可以由 Agent 直接写入页面 JSON。
+
 ## 交给自己的 AI
 
 有终端和文件权限的编程 Agent 可以直接克隆项目、运行工作台，也可以按你的要求修改原型。页面和交互都保存在本地 JSON 和 HTML 文件里，Agent 改完文件后，已打开的工作台会实时刷新。
@@ -70,6 +72,8 @@ npm start
 - [Agent Skill](skills/fk-prototype-html/SKILL.md) 解释怎样修改页面结构、按钮绑定和工作区文件。
 - [字段手册](skills/fk-prototype-html/schema-guide.md) 提供 JSON 字段和可直接参考的写法。
 - 要查某个页面，从工作区的 `project.json` 找到对应的 `pages/*.json`。共享导航在 `app-shell.json`，页面关系和交互规则在 `site-tree.json`。
+
+已经知道要做什么时，给 Agent 角色、任务和完成反馈，让它先搭一条能跑通的路径。要比较做法时，在「方案探索」创建空批次并复制指令，让 Agent 用同一组样例数据写出候选。画廊会随文件更新，选中的模块可跨方案合入页面。更多用法和积木盘点见 [产品原型工作流](docs/PROTOTYPING.md)。
 
 ## 功能截图
 

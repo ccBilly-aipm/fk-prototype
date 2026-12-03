@@ -95,6 +95,7 @@ export function cloneBlocksWithIds(blocks: BlockNode[], makeId: (prefix: string)
     switch (block.type) {
       case 'PageHeader':
       case 'StatusTabs':
+      case 'ActionBar':
         remapActions(block.props.actions);
         break;
       case 'DataTable':

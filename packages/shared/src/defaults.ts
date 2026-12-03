@@ -16,6 +16,15 @@ import type {
 export const DEFAULT_BLOCK_PROPS: { [T in BlockType]: BlockPropsMap[T] } = {
   PageHeader: { breadcrumb: [], title: '页面标题', description: '', actions: [] },
   KpiGroup: { columns: 4, items: [] },
+  Chart: {
+    kind: 'bar', title: '近四周处理量', unit: '件',
+    points: [18, 25, 22, 31].map((value, index) => ({ id: `week-${index + 1}`, label: `第 ${index + 1} 周`, value })),
+  },
+  ActionBar: { actions: [
+    { id: 'action-primary', label: '确认', variant: 'primary', binding: { action: 'show-toast', payload: { message: '已确认' } } },
+    { id: 'action-cancel', label: '取消', binding: { action: 'show-toast', payload: { message: '已取消' } } },
+  ] },
+  Notice: { kind: 'info', title: '数据更新提示', description: '数据每日更新，可在明细页查看最新记录。' },
   StatusTabs: { tabs: [], activeTabId: '', actions: [] },
   FilterBar: { items: [], showQuery: true, showReset: true },
   DataTable: {

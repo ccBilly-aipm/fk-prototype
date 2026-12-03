@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Copy, Plus, RefreshCw, Sparkles, Trash2 } from 'lucide-react';
-import { createId } from '@fk/shared';
+import { API_ROUTES, createId } from '@fk/shared';
 import type { ExplorationListItem } from '@fk/shared';
 import { CONTROL_CLASS } from '../blocks/ui';
 import { useEditorStore } from '../store/editorStore';
@@ -90,6 +90,7 @@ export function ExploreWorkspace({ className }: ExploreWorkspaceProps) {
   const pageOptions = buildTargetPageOptions(projectPages, targetPageId);
   const resolvedTitle = title.trim() || idea.trim().slice(0, 24) || '未命名探索';
   const canCompose = idea.trim().length > 0 && targetPageId.trim().length > 0;
+  const healthUrl = `${window.location.origin}${API_ROUTES.health}`;
 
   const invalidatePreview = useCallback(() => {
     setPromptPreview('');
@@ -108,17 +109,18 @@ export function ExploreWorkspace({ className }: ExploreWorkspaceProps) {
         idea,
         targetPageId,
         variantCount,
+        healthUrl,
       }),
     );
     setNotice(null);
   };
 
-  const handleCopyPrompt = async () => {
-    if (!promptPreview) {
+  const handleCopyPrompt = async (prompt: string) => {
+    if (!prompt) {
       setNotice('请先生成 Agent 探索指令');
       return;
     }
-    const ok = await copyToClipboard(promptPreview);
+    const ok = await copyToClipboard(prompt);
     setNotice(ok ? 'Agent 探索指令已复制，可直接交给 AI' : '复制失败，请手动选中指令文本复制');
   };
 
@@ -296,7 +298,7 @@ export function ExploreWorkspace({ className }: ExploreWorkspaceProps) {
               </button>
               <button
                 type="button"
-                onClick={() => void handleCopyPrompt()}
+                onClick={() => void handleCopyPrompt(promptPreview)}
                 className="flex h-8 items-center gap-1 rounded border border-line bg-white px-2.5 text-[12px] text-ink-3 hover:border-brand hover:text-brand"
               >
                 <Copy size={13} />
@@ -371,9 +373,16 @@ export function ExploreWorkspace({ className }: ExploreWorkspaceProps) {
               想法：{activeBatch.prompt}
             </span>
           ) : null}
-          <span className="ml-auto shrink-0 text-[11px] text-ink-4">
-            勾选任意模块 → 底部拼装篮跨方案组合
-          </span>
+          {activeBatch && countTopLevelModules(activeBatch) === 0 && (
+            <button type="button" className="ml-auto flex h-7 shrink-0 items-center gap-1 rounded border border-line px-2 text-[11px] text-ink-3 hover:border-brand hover:text-brand"
+              onClick={() => void handleCopyPrompt(buildExplorationAgentPrompt({
+                batchId: activeBatch.id, title: activeBatch.title, idea: activeBatch.prompt,
+                targetPageId: activeBatch.targetPageId, targetSlotId: activeBatch.targetSlotId,
+                variantCount: activeBatch.variantCount, healthUrl,
+              }))}>
+              <Copy size={12} /> 复制当前批次指令
+            </button>
+          )}
         </div>
       ) : null}
 
@@ -387,7 +396,7 @@ export function ExploreWorkspace({ className }: ExploreWorkspaceProps) {
               {fetchStatus === 'loading' ? '正在加载探索批次…' : '还没有探索批次'}
             </p>
             <p className="max-w-md text-[12px] leading-5 text-ink-4">
-              输入一个模糊想法，生成标准 Agent 探索指令让 AI 并行产出 3~4 套候选方案；画廊会并排展示，
+              输入一个想法，把探索指令交给 Agent 生成候选方案。画廊会并排展示，
               你可以跨方案勾选模块后一键拼装合入目标页面。
             </p>
             <button

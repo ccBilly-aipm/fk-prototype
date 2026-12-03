@@ -24,9 +24,8 @@ describe('block contract', () => {
   it('declares all block types with matching props and defaults', () => {
     const keys = Object.keys(DEFAULT_BLOCK_PROPS).sort() as BlockType[];
     expect([...BLOCK_TYPES].sort()).toEqual(keys);
-    expect(BLOCK_TYPES).toHaveLength(12);
     expect(BLOCK_TYPES).toEqual(
-      expect.arrayContaining(['modal-drawer', 'dropdown-select', 'tooltip-field', 'excel-action']),
+      expect.arrayContaining(['Chart', 'ActionBar', 'Notice', 'modal-drawer', 'dropdown-select', 'tooltip-field', 'excel-action']),
     );
   });
 

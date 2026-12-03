@@ -10,6 +10,7 @@ describe('buildExplorationAgentPrompt 标准 Agent 探索指令', () => {
       targetPageId: 'account-claim',
       targetSlotId: 'slot-overview',
       variantCount: 4,
+      healthUrl: 'http://127.0.0.1:4188/api/health',
     });
 
     expect(prompt).toContain('【探索主题】首页数据概览区探索');
@@ -18,7 +19,10 @@ describe('buildExplorationAgentPrompt 标准 Agent 探索指令', () => {
     expect(prompt).toContain('【目标槽位】slot-overview');
     expect(prompt).toContain('恰好产出 4 套候选方案');
     expect(prompt).toContain('v1、v2、v3、v4');
-    expect(prompt).toContain('workspace-demo/explorations/exp-abc123.json');
+    expect(prompt).toContain('http://127.0.0.1:4188/api/health 的 workspaceDir');
+    expect(prompt).toContain('该工作区的 explorations/exp-abc123.json');
+    expect(prompt).toContain('--exploration exp-abc123');
+    expect(prompt).not.toContain('workspace-demo/explorations/');
     expect(prompt).toContain('"id": "exp-abc123"');
     expect(prompt).toContain('可独立勾选');
     expect(prompt).toContain('不要修改 pages/ 下的页面文件');

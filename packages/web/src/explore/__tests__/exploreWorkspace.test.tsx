@@ -190,7 +190,8 @@ describe('ExploreWorkspace 探索工作区', () => {
     expect(preview!.value).toContain('【探索主题】账号总览探索');
     expect(preview!.value).toContain('【目标页面】account-claim');
     expect(preview!.value).toContain('恰好产出 3 套候选方案');
-    expect(preview!.value).toContain('workspace-demo/explorations/exp-');
+    expect(preview!.value).toContain(`${window.location.origin}/api/health`);
+    expect(preview!.value).toContain('该工作区的 explorations/exp-');
     const previewText = preview!.value;
 
     await act(async () => {
@@ -232,5 +233,9 @@ describe('ExploreWorkspace 探索工作区', () => {
     expect(state.batches[0]!.id).toBe(posted!.id);
     expect(state.activeBatchId).toBe(posted!.id);
     expect(container.textContent).toContain('已创建空批次');
+    await act(async () => {
+      findButton('复制当前批次指令').click();
+    });
+    expect(writeText).toHaveBeenLastCalledWith(previewText);
   });
 });

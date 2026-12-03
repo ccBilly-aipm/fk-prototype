@@ -1,4 +1,5 @@
-import type { BlockNode, BlockType, ExplorationListItem } from '@fk/shared';
+import { isBlockType } from '@fk/shared';
+import type { BlockNode, ExplorationListItem } from '@fk/shared';
 import { BlockRenderer } from '../blocks/BlockRenderer';
 import {
   describeExplorationBlock,
@@ -7,23 +8,8 @@ import {
   useExploreStore,
 } from '../store/exploreStore';
 
-const PREVIEWABLE_TYPES = new Set<BlockType>([
-  'PageHeader',
-  'KpiGroup',
-  'StatusTabs',
-  'FilterBar',
-  'DataTable',
-  'FormSection',
-  'GridContainer',
-  'FreeHtmlBlock',
-  'modal-drawer',
-  'dropdown-select',
-  'tooltip-field',
-  'excel-action',
-]);
-
 function ModulePreview({ block }: { block: BlockNode }) {
-  if (!PREVIEWABLE_TYPES.has(block.type)) {
+  if (!isBlockType(block.type)) {
     return (
       <div className="rounded-md border border-dashed border-line-strong bg-fill-faint px-3 py-8 text-center text-[12px] text-ink-4">
         {describeExplorationBlock(block)} · 请在画布中查看完整效果

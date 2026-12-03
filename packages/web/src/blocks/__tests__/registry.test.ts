@@ -39,13 +39,9 @@ function renderBlock(meta: AnyBlockMeta) {
 }
 
 describe('BLOCK_REGISTRY', () => {
-  it('registers exactly the 12 block types (8 MVP + 4 enhanced)', () => {
+  it('registers every native block type exactly once', () => {
     expect(Object.keys(BLOCK_REGISTRY).sort()).toEqual([...BLOCK_TYPES].sort());
-    expect(BLOCK_LIST).toHaveLength(12);
-    expect(Object.keys(BLOCK_REGISTRY)).toHaveLength(12);
-    for (const type of ['modal-drawer', 'dropdown-select', 'tooltip-field', 'excel-action']) {
-      expect(BLOCK_REGISTRY[type as keyof typeof BLOCK_REGISTRY]).toBeDefined();
-    }
+    expect(BLOCK_LIST.map(({ type }) => type)).toEqual(BLOCK_TYPES);
   });
 
   it('exposes complete, palette-ready metadata for every block', () => {

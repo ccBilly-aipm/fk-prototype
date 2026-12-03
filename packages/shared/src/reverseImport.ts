@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { createBlock, DEFAULT_BLOCK_PROPS } from './defaults.js';
-import { INTERACTION_ACTIONS, isBlockType } from './schema.js';
+import { CHART_KINDS, INTERACTION_ACTIONS, NOTICE_KINDS, isBlockType } from './schema.js';
 import type { BlockNode, BlockType, SnapshotMeta } from './schema.js';
 
 const text = z.string();
@@ -34,6 +34,9 @@ const propSchemas = {
   KpiGroup: z.object({ columns: z.literal([2, 3, 4, 5, 6]), items: z.array(z.object({
     id, label: text, value: text, unit: text.optional(), delta: text.optional(), tone: tone.optional(), deltaTone: tone.optional(),
   })) }),
+  Chart: z.object({ kind: z.enum(CHART_KINDS), title: text, unit: text.optional(), points: z.array(z.object({ id, label: text, value: num })) }),
+  ActionBar: z.object({ actions: z.array(action) }),
+  Notice: z.object({ kind: z.enum(NOTICE_KINDS), title: text, description: text.optional() }),
   StatusTabs: z.object({ activeTabId: text, tabs: z.array(z.object({ id, label: text, count: num.optional() })), actions: z.array(action).optional() }),
   FilterBar: z.object({ items: z.array(z.object({
     id, label: text, controlType: z.enum(['input', 'select', 'date', 'radioCards']),

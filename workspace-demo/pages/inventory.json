@@ -61,6 +61,39 @@
           }
         },
         {
+          "id": "inventory-notice",
+          "type": "Notice",
+          "props": {
+            "kind": "warning",
+            "title": "两批图书低于目标库存",
+            "description": "优先补充河岸绘本和松丘动物故事。西湾科普批次清点中。"
+          }
+        },
+        {
+          "id": "inventory-actions",
+          "type": "ActionBar",
+          "props": {
+            "actions": [
+              { "id": "inventory-review", "label": "确认已核对", "variant": "primary", "binding": { "action": "show-toast", "payload": { "message": "已确认库存核对" } } },
+              { "id": "inventory-incidents", "label": "查看异常工单", "binding": { "action": "navigate-page", "payload": { "pageId": "incidents" } } }
+            ]
+          }
+        },
+        {
+          "id": "inventory-chart",
+          "type": "Chart",
+          "props": {
+            "kind": "bar",
+            "title": "各片区可用库存",
+            "unit": "册",
+            "points": [
+              { "id": "river", "label": "河岸片区", "value": 218 },
+              { "id": "hill", "label": "松丘片区", "value": 162 },
+              { "id": "bay", "label": "西湾片区", "value": 218 }
+            ]
+          }
+        },
+        {
           "id": "inventory-tabs",
           "type": "StatusTabs",
           "props": {

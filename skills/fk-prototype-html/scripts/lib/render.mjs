@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { chartGeometry } from './chart.mjs';
 import {
   asArray,
   collectTabs,
@@ -33,6 +34,8 @@ const ICON_PATHS = {
   download: '<path d="M8 2v8M5 7l3 3 3-3M3 13h10"/>',
   upload: '<path d="M8 14V6M5 9l3-3 3 3M3 3h10"/>',
   info: '<circle cx="8" cy="8" r="6"/><path d="M8 7.2v3.4M8 5.2v.4"/>',
+  warning: '<path d="M7.1 2.9a1 1 0 0 1 1.8 0l5.4 9.5a1 1 0 0 1-.9 1.5H2.6a1 1 0 0 1-.9-1.5Z"/><path d="M8 6v3m0 2.3v.2"/>',
+  danger: '<circle cx="8" cy="8" r="6"/><path d="M8 5v3.8m0 2.4v.2"/>',
   file: '<path d="M4 2h5l3 3v9H4z"/><path d="M9 2v3h3"/>',
   folder: '<path d="M2 4.5h4l1.2 1.5H14v7H2z"/>',
   'panel-left': '<rect x="2" y="3" width="12" height="10" rx="1.5"/><path d="M6 3v10"/>',
@@ -285,6 +288,7 @@ function buildContext(result, options) {
 
   const embeddedRules = [];
   const embeddedRuleById = new Map();
+  const actionBarBindings = new Map();
   const overlayKeys = new Set();
   const excelFiles = {};
 
@@ -320,6 +324,25 @@ function buildContext(result, options) {
 
   const allRules = asArray(result.siteTree && result.siteTree.interactions);
   allRules.forEach((rule) => ensureRule(rule, ''));
+
+  let bindingCount = 0;
+  for (const pageInfo of pageInfos) {
+    for (const block of pageInfo.blocks) {
+      if (block.type !== 'ActionBar' || block.hidden) continue;
+      for (const action of asArray(block.props?.actions)) {
+        const binding = action.binding;
+        if (!binding) continue;
+        let id;
+        do id = `fk-button-${++bindingCount}`;
+        while (embeddedRuleById.has(id));
+        const payload = { ...binding.payload };
+        if (binding.action !== 'navigate-page') payload.pageId = pageInfo.id;
+        if (binding.action === 'show-toast') payload.message ||= `已点击「${action.label}」`;
+        ensureRule({ id, trigger: 'click', action: binding.action, payload }, pageInfo.id);
+        actionBarBindings.set(action, id);
+      }
+    }
+  }
 
   pageInfos.forEach((pageInfo) => {
     pageInfo.rules = embeddedRules.filter((rule) => {
@@ -415,14 +438,18 @@ function buildContext(result, options) {
     const pageInfo = pageInfoById.get(rule.pageId) || pageInfos[0];
     if (!pageInfo) return;
     const payload = rule.payload || {};
+    const target = pageInfo.blockById.get(payload.excelBlockId);
+    const excelBlock = target?.type === 'excel-action' ? target : null;
     let content = '';
-    if (isNonEmptyString(payload.templateAssetPath)) {
-      content = resolveWorkspaceFile(result.root, payload.templateAssetPath, warnings) || '';
+    const templatePath = payload.templateAssetPath || excelBlock?.props?.templateAssetPath;
+    if (isNonEmptyString(templatePath)) {
+      content = resolveWorkspaceFile(result.root, templatePath, warnings) || '';
     }
+    if (!content && excelBlock) content = csvForExcelBlock(excelBlock);
     if (!content && pageInfo.primaryTable) content = csvForTable(pageInfo.primaryTable);
     if (!content) warn('EXCEL_FALLBACK_EMPTY', `规则 ${rule.id} 没有可用的 Excel 模板或表格数据`);
     excelFiles[rule.id] = {
-      fileName: excelFileName(payload, `${pageInfo.title || pageInfo.id}-导出.csv`),
+      fileName: excelFileName(payload, excelBlock?.props?.fileName || `${pageInfo.title || pageInfo.id}-导出.csv`),
       content,
     };
   }
@@ -509,6 +536,9 @@ function buildContext(result, options) {
     warnings,
     warn,
     options: options || {},
+    actionBarBindings,
+    referencedOverlayKeys: overlayKeys,
+    renderedOverlayKeys: new Set(),
     functions: {
       pageIdOfNode,
       rulesForBlock,
@@ -757,6 +787,46 @@ function renderKpiGroup(block) {
     })
     .join('');
   return `<section class="fk-kpi-grid" style="--kpi-cols:${columns}">${items}</section>`;
+}
+
+function renderChart(block) {
+  const { kind, title, unit, points } = block.props;
+  const { width, height, zero, bars, markers } = chartGeometry(points);
+  const shapes = kind === 'bar'
+    ? bars.map((bar) => `<rect x="${bar.x}" y="${bar.y}" width="${bar.width}" height="${bar.height}" rx="3"/>`).join('')
+    : `<polyline points="${markers.map(({ x, y }) => `${x},${y}`).join(' ')}"/>` + markers.map(({ x, y }) =>
+        `<line class="fk-chart-marker" x1="${x}" x2="${x}" y1="${y - 0.1}" y2="${y + 0.1}"/>`).join('');
+  const labels = points.map(({ label, value }) => `<li><strong>${esc(value)}</strong>${esc(label)}</li>`).join('');
+  return `<figure class="fk-card fk-chart"><figcaption>${esc(title)}${unit ? `<span>单位：${esc(unit)}</span>` : ''}</figcaption>` +
+    (points.length > 0
+      ? `<div class="fk-chart-scroll"><div style="min-width:${points.length * 62}px">` +
+        `<svg aria-hidden="true" viewBox="0 0 ${width} ${height}" preserveAspectRatio="none">` +
+        `<line class="fk-chart-zero" x1="0" x2="${width}" y1="${zero}" y2="${zero}"/>${shapes}</svg>` +
+        `<ul style="grid-template-columns:repeat(${points.length},minmax(0,1fr))">${labels}</ul></div></div>`
+      : '<p class="fk-chart-empty">暂无图表数据</p>') + '</figure>';
+}
+
+function renderActionBar(block, pageInfo, ctx) {
+  const actions = block.props.actions.map((action) => {
+    const direct = ctx.actionBarBindings.get(action);
+    const candidates = direct ? [direct] : ctx.functions.actionRuleIds(pageInfo, action, false);
+    if (candidates.length === 0) {
+      const rule = ctx.functions.rulesForBlock(pageInfo, block.id).find(({ trigger, payload }) =>
+        trigger === 'click' && !payload.sourceValue && (!payload.sourceActionId ||
+          [action.id, action.actionId, action.label].includes(payload.sourceActionId)));
+      if (rule) candidates.push(rule.id);
+    }
+    return renderActionButton(action, { ruleIds: candidates });
+  }).join('');
+  return `<div class="fk-card fk-action-bar" role="group" aria-label="操作按钮组">${actions}</div>`;
+}
+
+function renderNotice(block) {
+  const { kind, title, description } = block.props;
+  const icons = { empty: 'folder', success: 'badge-check' };
+  const iconName = icons[kind] ?? kind;
+  return `<div class="fk-notice fk-notice--${kind}">${icon(iconName, 20)}<div><strong>${esc(title)}</strong>` +
+    (description ? `<p>${esc(description)}</p>` : '') + '</div></div>';
 }
 
 function renderStatusTabs(block, pageInfo, ctx) {
@@ -1154,9 +1224,19 @@ function renderOverlayShell(options) {
 }
 
 function renderModalDrawer(block, pageInfo, ctx) {
+  const key = `${pageInfo.id}::${block.id}`;
+  addRealOverlay(block, key, ctx);
+  const kind = block.props.mode === 'modal' ? 'modal' : 'drawer';
+  return `<button type="button" class="fk-btn${kind === 'modal' ? ' fk-btn--primary' : ''}" data-overlay-trigger="${attr(
+    key,
+  )}">${esc(block.props.triggerLabel || '打开')}</button>`;
+}
+
+function addRealOverlay(block, key, ctx) {
+  if (ctx.renderedOverlayKeys.has(key)) return;
+  ctx.renderedOverlayKeys.add(key);
   const props = block.props || {};
   const kind = props.mode === 'modal' ? 'modal' : 'drawer';
-  const key = `${pageInfo.id}::${block.id}`;
   const bodyParts = [];
   if (isNonEmptyString(props.description)) bodyParts.push(`<p class="fk-overlay-desc">${esc(props.description)}</p>`);
   if (isNonEmptyString(props.content)) bodyParts.push(`<p class="fk-overlay-desc">${esc(props.content)}</p>`);
@@ -1169,11 +1249,6 @@ function renderModalDrawer(block, pageInfo, ctx) {
       width: props.width,
       body: bodyParts.join(''),
     }),
-  );
-  return (
-    `<button type="button" class="fk-btn${kind === 'modal' ? ' fk-btn--primary' : ''}" data-overlay-trigger="${attr(
-      key,
-    )}">${esc(props.triggerLabel || '打开')}</button>`
   );
 }
 
@@ -1221,6 +1296,15 @@ function renderBlock(block, pageInfo, ctx) {
       break;
     case 'KpiGroup':
       inner = renderKpiGroup(block);
+      break;
+    case 'Chart':
+      inner = renderChart(block);
+      break;
+    case 'ActionBar':
+      inner = renderActionBar(block, pageInfo, ctx);
+      break;
+    case 'Notice':
+      inner = renderNotice(block);
       break;
     case 'StatusTabs':
       inner = renderStatusTabs(block, pageInfo, ctx);
@@ -1285,6 +1369,11 @@ export function buildPrototypeHtml(result, options) {
   const ctx = buildContext(result, options || {});
   const pageHtml = ctx.pageInfos.map((pageInfo, index) => renderPage(pageInfo, index, ctx)).join('');
   ctx.pageInfos.forEach((pageInfo) => {
+    for (const block of pageInfo.blocks) {
+      if (block.type !== 'modal-drawer') continue;
+      const key = `${pageInfo.id}::${block.id}`;
+      if (ctx.referencedOverlayKeys.has(key)) addRealOverlay(block, key, ctx);
+    }
     pageInfo.syntheticOverlays.forEach((overlay) => {
       ctx.overlayChunks = ctx.overlayChunks || [];
       ctx.overlayChunks.push(renderSyntheticOverlay(overlay));
@@ -1342,12 +1431,7 @@ export function buildPrototypeHtml(result, options) {
     `<script data-fk-runtime>\n${RUNTIME_TEXT}\n</script>\n` +
     '</body>\n</html>\n';
 
-  const realOverlays = ctx.pageInfos.reduce(
-    (sum, pageInfo) =>
-      sum +
-      pageInfo.blocks.filter((block) => block.type === 'modal-drawer' && !block.hidden).length,
-    0,
-  );
+  const realOverlays = ctx.renderedOverlayKeys.size;
   const syntheticOverlays = ctx.pageInfos.reduce((sum, pageInfo) => sum + pageInfo.syntheticOverlays.length, 0);
   return {
     html,

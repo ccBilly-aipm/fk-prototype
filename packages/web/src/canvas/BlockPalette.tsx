@@ -2,6 +2,7 @@ import { useDraggable } from '@dnd-kit/core';
 import {
   AppWindow,
   BarChart3,
+  ChartNoAxesCombined,
   ChevronsUpDown,
   ClipboardList,
   Code2,
@@ -12,6 +13,8 @@ import {
   LayoutGrid,
   LayoutTemplate,
   List,
+  MessageSquareText,
+  MousePointer2,
   Plus,
   Table2,
   X,
@@ -27,6 +30,9 @@ import type { BlockSpec } from './blockBridge';
 const PALETTE_ICONS: Record<BlockType, ComponentType<{ size?: number; className?: string }>> = {
   PageHeader: LayoutTemplate,
   KpiGroup: BarChart3,
+  Chart: ChartNoAxesCombined,
+  ActionBar: MousePointer2,
+  Notice: MessageSquareText,
   StatusTabs: List,
   FilterBar: Filter,
   DataTable: Table2,
@@ -190,7 +196,13 @@ function PageList() {
 }
 
 export function BlockPalette({ className = '' }: { className?: string }) {
-  const groups = buildBlockLibrary();
+  const [query, setQuery] = useState('');
+  const keyword = query.trim().toLowerCase();
+  const groups = buildBlockLibrary().map(({ category, blocks }) => ({
+    category,
+    blocks: blocks.filter((block) => [block.label, block.description, block.type, category]
+      .some((value) => value.toLowerCase().includes(keyword))),
+  })).filter(({ blocks }) => blocks.length > 0);
 
   return (
     <div className={`flex h-full min-h-0 flex-col overflow-y-auto ${className}`}>
@@ -200,6 +212,15 @@ export function BlockPalette({ className = '' }: { className?: string }) {
           <h2 className="text-[11px] font-semibold tracking-wide text-ink-4">积木库</h2>
           <span className="text-[10px] text-line-strong">拖拽 / 点击</span>
         </div>
+        <input
+          type="search"
+          aria-label="搜索积木"
+          placeholder="搜索积木"
+          className="mb-2 w-full rounded-md border border-line bg-white px-2 py-1.5 text-xs text-ink outline-none focus:border-brand"
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+        />
+        {groups.length === 0 && <p className="px-1 py-1 text-xs text-ink-4">没有匹配的积木</p>}
         <div className="space-y-2.5">
           {groups.map((group) => (
             <div key={group.category}>

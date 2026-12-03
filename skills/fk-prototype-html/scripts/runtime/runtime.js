@@ -126,6 +126,9 @@
           case 'download-excel':
             downloadExcel(rule.excelKey || rule.id);
             break;
+          case 'show-toast':
+            toast(payload.message || '操作成功');
+            break;
           default:
             break;
         }

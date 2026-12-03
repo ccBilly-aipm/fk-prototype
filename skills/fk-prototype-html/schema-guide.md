@@ -142,7 +142,7 @@ workspace/
 | 字段 | 说明 |
 |---|---|
 | `id` | 页面内唯一，交互与 site-tree 都靠它定位 |
-| `type` | 12 类之一，见下 |
+| `type` | 原生积木类型，见下 |
 | `props` | 类型专属配置 |
 | `hidden` | `true` 时不渲染 |
 | `layout.fillRemaining` | 弹性撑满剩余高度 |
@@ -151,7 +151,7 @@ workspace/
 | `layout.responsive` | 响应式标记 |
 | `children` | 仅 `GridContainer` 消费；其他类型带 children 会产生 warning 且不渲染 |
 
-## 5. 12 类积木
+## 5. 原生积木
 
 ### 5.1 `PageHeader`
 
@@ -179,6 +179,40 @@ workspace/
 ```
 
 `columns` 只能为 2–6；`tone` / `deltaTone` 取 `default|success|warning|danger|info`。
+
+### `Chart`、`ActionBar` 与 `Notice`
+
+以下是可以直接放进 `variants[].blocks[]` 或候选方案 `blocks[]` 的完整积木。
+
+```json
+[
+  {
+    "id": "weekly-chart",
+    "type": "Chart",
+    "props": {
+      "kind": "line", "title": "工单处理趋势", "unit": "单",
+      "points": [{ "id": "mon", "label": "周一", "value": 12 }, { "id": "tue", "label": "周二", "value": 18 }]
+    }
+  },
+  {
+    "id": "review-actions",
+    "type": "ActionBar",
+    "props": { "actions": [
+      { "id": "acknowledge", "label": "确认已查看", "variant": "primary", "binding": { "action": "show-toast", "payload": { "message": "已确认" } } }
+    ] }
+  },
+  {
+    "id": "no-overdue",
+    "type": "Notice",
+    "props": { "kind": "empty", "title": "暂无逾期工单", "description": "有逾期工单后会在这里显示。" }
+  }
+]
+```
+
+- `Chart.kind` 取 `bar` 或 `line`。`points` 按展示顺序排列，每个点提供唯一 `id`、`label` 和数值 `value`。空数组显示「暂无图表数据」。多序列可以先用两张同口径的图，图表数据由 `points` 显式提供。
+- `ActionBar.props.actions[]` 的 `variant` 取 `primary`、`default` 或 `danger`。界面中的属性面板可以给每个按钮配置 `show-toast`（`message`）、`navigate-page`（`pageId`）、`open-modal`（`modalBlockId`）、`open-drawer`（`drawerBlockId`）、`download-excel`（`excelBlockId` 或 `templateAssetPath`）。这些字段写在 `binding.payload`，弹层和下载积木引用同页积木 id。可以给独立的弹层积木加 `hidden: true`，只通过绑定的按钮打开。
+- `Notice.kind` 取 `info`、`success`、`warning`、`danger` 或 `empty`。它是固定的说明或状态模块。需要列表筛选后的空态时，使用 `DataTable.props.emptyText`。需要动作时，把 `Notice` 与 `ActionBar` 放在相邻位置。
+- 可从 `workspace-demo/pages/inventory.json` 取完整页面示例，从 `workspace-demo/explorations/exp-dispatch-focus.json` 取跨方案拼装示例。
 
 ### 5.3 `StatusTabs`
 
@@ -410,9 +444,10 @@ workspace/
 | `payload.tooltipBlockId` | 积木 id? | 悬浮窗目标 |
 | `payload.templateAssetPath` | 工作区相对路径? | Excel 模板 |
 | `payload.fileName` | string? | 下载文件名，最终规范为 `.csv` |
+| `payload.message` | string? | 点击后的提示内容 |
 | `payload.note` | string? | 表格按钮匹配时用「」标注文案 |
 
-### 6 种 action
+### 离线导出支持的 action
 
 | action | payload 关键字段 | 运行效果 |
 |---|---|---|
@@ -422,6 +457,7 @@ workspace/
 | `open-drawer` | `pageId`、`drawerBlockId` | 打开抽屉 |
 | `show-tooltip` | `pageId`、`tooltipBlockId` | 显示悬浮说明 |
 | `download-excel` | `pageId`、`fileName`、`templateAssetPath?` | 下载 CSV |
+| `show-toast` | `message` | 显示点击提示 |
 
 ## 7. 绑定与过滤规则（零幻觉要点）
 

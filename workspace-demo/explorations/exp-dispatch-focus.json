@@ -38,6 +38,21 @@
           }
         },
         {
+          "id": "explore-service-trend",
+          "type": "Chart",
+          "props": {
+            "kind": "line",
+            "title": "本周完成线路",
+            "unit": "条",
+            "points": [
+              { "id": "monday", "label": "周一", "value": 2 },
+              { "id": "tuesday", "label": "周二", "value": 4 },
+              { "id": "wednesday", "label": "周三", "value": 3 },
+              { "id": "thursday", "label": "周四", "value": 5 }
+            ]
+          }
+        },
+        {
           "id": "explore-notice",
           "type": "FreeHtmlBlock",
           "props": {

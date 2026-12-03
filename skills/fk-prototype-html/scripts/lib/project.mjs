@@ -5,6 +5,9 @@ import path from 'node:path';
 export const BLOCK_TYPES = [
   'PageHeader',
   'KpiGroup',
+  'Chart',
+  'ActionBar',
+  'Notice',
   'StatusTabs',
   'FilterBar',
   'DataTable',
@@ -28,6 +31,7 @@ export const INTERACTION_ACTIONS = [
   'open-drawer',
   'show-tooltip',
   'download-excel',
+  'show-toast',
 ];
 
 export class FkError extends Error {
@@ -535,6 +539,49 @@ function validateBlock(block, trail, page, variant, report, seenIds) {
       }
       needArray('items');
       break;
+    case 'Chart': {
+      needString('title', true);
+      if (p.unit !== undefined) needString('unit', true);
+      if (!['bar', 'line'].includes(p.kind)) {
+        reportError(report, 'BLOCK_PROPS_INVALID', `${trail}.props.kind 必须是 bar 或 line`, file);
+      }
+      needArray('points');
+      const ids = new Set();
+      asArray(p.points).forEach((point, index) => {
+        if (!isObject(point) || !isNonEmptyString(point.id) || typeof point.label !== 'string' || !Number.isFinite(point.value) || ids.has(point.id)) {
+          reportError(report, 'BLOCK_PROPS_INVALID', `${trail}.props.points[${index}] 需要唯一 id、label 和有限数值`, file);
+        } else ids.add(point.id);
+      });
+      break;
+    }
+    case 'ActionBar': {
+      needArray('actions');
+      const ids = new Set();
+      asArray(p.actions).forEach((action, index) => {
+        const label = `${trail}.props.actions[${index}]`;
+        if (!isObject(action) || !isNonEmptyString(action.id) || !isNonEmptyString(action.label) || ids.has(action.id)) {
+          reportError(report, 'BLOCK_PROPS_INVALID', `${label} 需要唯一 id 和按钮文案`, file);
+          return;
+        }
+        ids.add(action.id);
+        if (action.variant !== undefined && !['default', 'primary', 'danger'].includes(action.variant)) {
+          reportError(report, 'BLOCK_PROPS_INVALID', `${label}.variant 不合法`, file);
+        }
+        const binding = action.binding;
+        if (binding !== undefined && (!isObject(binding) || !INTERACTION_ACTIONS.includes(binding.action) ||
+          (binding.payload !== undefined && !isObject(binding.payload)))) {
+          reportError(report, 'BLOCK_PROPS_INVALID', `${label}.binding 需要有效 action 和对象 payload`, file);
+        }
+      });
+      break;
+    }
+    case 'Notice':
+      needString('title', true);
+      if (p.description !== undefined) needString('description', true);
+      if (!['info', 'success', 'warning', 'danger', 'empty'].includes(p.kind)) {
+        reportError(report, 'BLOCK_PROPS_INVALID', `${trail}.props.kind 不合法`, file);
+      }
+      break;
     case 'StatusTabs':
       needArray('tabs');
       needString('activeTabId');
@@ -726,7 +773,7 @@ function validateSiteTree(siteTree, pages, pageById, navIds, headerActionIds, re
     pageTabs.set(page.id, new Set(collectTabs(page).map((tab) => tab.id)));
     pageBlockIds.set(page.id, new Set(blocks.map((block) => block.id)));
     const actions = blocks.flatMap((block) =>
-      (block.type === 'PageHeader' || block.type === 'StatusTabs') && Array.isArray(block.props?.actions)
+      ['PageHeader', 'StatusTabs', 'ActionBar'].includes(block.type) && Array.isArray(block.props?.actions)
         ? block.props.actions : []);
     pageActionIds.set(page.id, new Set(actions.flatMap((action) =>
       isObject(action) ? [action.id, action.actionId].filter(isNonEmptyString) : [])));
@@ -896,12 +943,51 @@ function validateExcelAssets(siteTree, root, report) {
   });
 }
 
+function validateExploration(project, id, report) {
+  const file = `explorations/${id}.json`;
+  let batch;
+  try {
+    batch = readJsonFile(path.join(project.root, file)).data;
+  } catch (error) {
+    if (!(error instanceof FkError)) throw error;
+    reportError(report, error.code, error.message, file);
+    return;
+  }
+  if (!isObject(batch) || batch.id !== id || !isNonEmptyString(batch.title) || typeof batch.prompt !== 'string' ||
+      !isNonEmptyString(batch.createdAt) || !Array.isArray(batch.variants) || batch.variants.length === 0) {
+    reportError(report, 'EXPLORATION_INVALID', '批次需要与文件名相同的 id、title、prompt、createdAt 和候选方案', file);
+    return;
+  }
+  if (!project.pageById.has(batch.targetPageId)) {
+    reportError(report, 'EXPLORATION_TARGET_MISSING', `找不到目标页面 ${String(batch.targetPageId)}`, file);
+  }
+  if (batch.targetSlotId !== undefined && !isNonEmptyString(batch.targetSlotId)) {
+    reportError(report, 'EXPLORATION_INVALID', 'targetSlotId 需要非空字符串', file);
+  }
+  const seenVariants = new Set();
+  const seenBlocks = new Set();
+  batch.variants.forEach((variant, index) => {
+    const trail = `variants[${index}]`;
+    if (!isObject(variant) || !isNonEmptyString(variant.variantId) || !isNonEmptyString(variant.label) ||
+        (variant.summary !== undefined && typeof variant.summary !== 'string') || !Array.isArray(variant.blocks) || seenVariants.has(variant.variantId)) {
+      reportError(report, 'EXPLORATION_VARIANT_INVALID', `${trail} 需要唯一 variantId、label 和 blocks，summary 可选`, file);
+      return;
+    }
+    seenVariants.add(variant.variantId);
+    if (variant.blocks.length === 0) {
+      reportError(report, 'EXPLORATION_VARIANT_EMPTY', `${trail} 还没有候选积木`, file);
+    }
+    variant.blocks.forEach((block, i) => validateBlock(block, `${trail}.blocks[${i}]`, { id, file }, variant, report, seenBlocks));
+  });
+}
+
 export function validateProject(workspaceDir, options = {}) {
   const report = createReport();
   const project = loadProject(workspaceDir, report);
   const pageById = project.pageById;
   const shellInfo = validateShell(project.appShell, pageById, report);
   validatePages(project.pages, report);
+  if (options.exploration) validateExploration(project, options.exploration, report);
   const siteInfo = validateSiteTree(
     project.siteTree,
     project.pages,

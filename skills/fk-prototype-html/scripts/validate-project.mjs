@@ -9,6 +9,7 @@ const USAGE = `用法：node scripts/validate-project.mjs <workspace-dir> [选�
 
 选项：
   --strict     将 warning 视为 error（退出码 1）
+  --exploration <id>  额外校验指定批次、目标页面和候选积木
   --json       以 JSON 输出完整报告（便于 CI / smoke-test 解析）
   -h, --help   显示帮助
 
@@ -21,6 +22,11 @@ function parseArgs(argv) {
     if (arg === '-h' || arg === '--help') options.help = true;
     else if (arg === '--strict') options.strict = true;
     else if (arg === '--json') options.json = true;
+    else if (arg === '--exploration') {
+      const id = argv[++index];
+      if (!id || !/^[a-zA-Z0-9_-]+$/.test(id)) throw new Error('--exploration 需要有效批次 id');
+      options.exploration = id;
+    }
     else if (arg.startsWith('-')) throw new Error(`未知选项：${arg}`);
     else if (!options.workspace) options.workspace = arg;
     else throw new Error(`多余参数：${arg}`);
@@ -44,7 +50,7 @@ function main() {
   }
 
   try {
-    const result = validateProject(options.workspace, { strict: options.strict });
+    const result = validateProject(options.workspace, options);
     if (options.json) {
       process.stdout.write(
         `${JSON.stringify(
