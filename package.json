@@ -2,6 +2,7 @@
   "name": "fk-prototype",
   "version": "0.1.0",
   "private": true,
+  "license": "SEE LICENSE IN LICENSE",
   "description": "HTML 原型画布工作台：本地优先、积木式编辑、多方案对比、人机共改热刷新",
   "type": "module",
   "workspaces": [

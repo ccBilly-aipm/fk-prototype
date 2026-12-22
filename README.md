@@ -114,6 +114,8 @@ node skills/fk-prototype-html/scripts/build-prototype-html.mjs workspace-demo -o
 - Windows 也可使用 `scripts/start.cmd` 和 `scripts/stop.cmd` 启停。单端口运行方式可用 `PORT` 修改端口。
 - `packages/shared` 定义数据结构，`packages/server` 负责文件读写和实时同步，`packages/web` 提供画布和预览界面。
 
-[变更记录](docs/CHANGELOG.md) · [MIT 许可证](LICENSE)
+[变更记录](docs/CHANGELOG.md) · [MITNC-1.0 许可证](LICENSE)
+
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
 
 **English** — An open-source, local-first prototyping tool for interactive admin dashboards and internal tools. Edit visually or with your own coding agent, compare page variants, and export a standalone offline HTML prototype.
